@@ -1,1768 +1,566 @@
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRÉDICTEUR IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
-<style>
-  body {
-    font-family: "Share Tech Mono", monospace;
-    text-shadow: 0 0 3px rgba(57, 255, 20, 0.4);
-    background-color: #000;
-    overflow-x: hidden;
-    color: rgb(74 222 128 / 1);
-  }
-  .cursor::after {
-    content: "_";
-    animation: blink 1s step-end infinite;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI PREDICTOR</title>
+  
+  <!-- Иконка сайта (Favicon) -->
+  <link rel="icon" type="image/png" href="https://iili.io/FvIoXhg.webp">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Share Tech Mono", monospace;
+      text-shadow: 0 0 3px rgba(57, 255, 20, 0.4);
+      background-color: #000;
+      overflow-x: hidden;
+      color: rgb(74 222 128 / 1);
     }
-  }
-  .hacker-input:focus {
-    box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
-  }
-  .blinking-red {
-    color: #ef4444;
-    animation: blink-red 1.5s step-end infinite;
-  }
-  @keyframes blink-red {
-    50% {
-      opacity: 0.5;
+    .cursor::after {
+      content: "_";
+      animation: blink 1s step-end infinite;
     }
-  }
-  .shake {
-    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-  }
-  @keyframes shake {
-    10%,
-    90% {
-      transform: translate3d(-1px, 0, 0);
+    @keyframes blink {
+      50% { opacity: 0; }
     }
-    20%,
-    80% {
-      transform: translate3d(2px, 0, 0);
+    .hacker-input:focus {
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
     }
-    30%,
-    50%,
-    70% {
-      transform: translate3d(-4px, 0, 0);
-    }
-    40%,
-    60% {
-      transform: translate3d(4px, 0, 0);
-    }
-  }
-  .signal-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  .signal-card:hover:not(.locked-card) {
-    transform: translateY(-5px);
-    box-shadow: 0 0 25px rgba(57, 255, 20, 0.5);
-  }
-  #chat-widget {
-    transition: all 0.3s ease-in-out;
-  }
-  #chat-messages::-webkit-scrollbar {
-    width: 4px;
-  }
-  #chat-messages::-webkit-scrollbar-track {
-    background: #1a1a1a;
-  }
-  #chat-messages::-webkit-scrollbar-thumb {
-    background: #00ff00;
-  }
-  #live-feed-container {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 5%,
-      black 95%,
-      transparent
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 5%,
-      black 95%,
-      transparent
-    );
-  }
-  .winner-item {
-    animation: slideInFromLeft 0.5s ease-out forwards;
-    gap: 10px;
-  }
-  @keyframes slideInFromLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  .btn-disabled {
-    background-color: #4a5568;
-    cursor: not-allowed;
-    color: #a0aec0;
-  }
-  .multiplier-rising {
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
-    color: #63b3ed;
-  }
-  .multiplier-final {
-    color: #48bb78;
-    text-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
-  }
-  .custom-select-options {
-    animation: fadeIn 0.2s ease-out;
-  }
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .mine-cell {
-    background-color: #1a202c;
-    border-radius: 0.375rem;
-    transition: all 0.3s ease-in-out;
-    cursor: default;
-  }
-  .mine-cell.safe {
-    background-image: url(https://www.freeiconspng.com/uploads/yellow-christmas-star-png-18.png);
-    background-size: 70%;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: #38a169;
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(56, 161, 105, 0.7);
-  }
-  .game-console {
-    background-color: #0d1117;
-    border-color: #30363d;
-    height: 8rem;
-  }
-  .game-console p {
-    animation: fadeInConsole 0.3s ease-in;
-    color: #a5d6ff;
-  }
-  .game-console p.success {
-    color: #56d364;
-  }
-  .game-console p.error {
-    color: #f85149;
-  }
-  @keyframes fadeInConsole {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  .penalty-gate-post {
-    background-color: #a0aec0;
-  }
-  .penalty-target-zone {
-    background-color: rgba(255, 255, 255, 0.1);
-    border: 2px dashed rgba(255, 255, 255, 0.2);
-    transition: all 0.3s ease-in-out;
-  }
-  .penalty-target-zone.highlight {
-    background-color: rgba(56, 161, 105, 0.8);
-    border-color: #f6e05e;
-    box-shadow: 0 0 25px rgba(56, 161, 105, 0.9);
-  }
-  .number-signal-display {
-    color: #48bb78;
-    text-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
-  }
-  #chicken-road-viewport {
-    overflow: hidden;
-    background: linear-gradient(to bottom, #1a202c, #2d3748);
-  }
-  #chicken-road-track {
-    transition: transform 0.2s linear;
-  }
-  .chicken-stove {
-    background-color: #4a5568;
-    border: 2px solid #718096;
-    box-shadow: 0 4px 0 #2d3748;
-  }
-  #chicken-icon {
-    transition: transform 0.2s ease-out;
-    z-index: 10;
-  }
-  .locked-card {
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-  .shimmer-btn {
-    position: relative;
-    overflow: hidden;
-    background: #1a202c;
-    border: 1px solid #f6e05e;
-    color: #f6e05e;
-    transition: all 0.3s;
-  }
-  .shimmer-btn:hover {
-    box-shadow: 0 0 15px rgba(246, 224, 94, 0.6);
-  }
-  .shimmer-btn::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 75%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(246, 224, 94, 0.4),
-      transparent
-    );
-    animation: shimmer 5s infinite linear;
-  }
-  @keyframes shimmer {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(350%);
-    }
-  }
-  .blinking-text {
-    animation: blink-gray-red 1.5s infinite;
-  }
-  @keyframes blink-gray-red {
-    0%,
-    100% {
-      color: #6b7280;
-    }
-    50% {
+    .blinking-red {
       color: #ef4444;
+      animation: blink-red 1.5s step-end infinite;
     }
-  }
-  .locked-card .card-image {
-    filter: blur(4px);
-    transform: scale(1.1);
-  }
-</style>
+    @keyframes blink-red {
+      50% { opacity: 0.5; }
+    }
+    .shake {
+      animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+    .signal-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .signal-card:hover:not(.locked-card) {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(57, 255, 20, 0.5);
+    }
+    #chat-widget {
+      transition: all 0.3s ease-in-out;
+    }
+    #chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+    #chat-messages::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    #chat-messages::-webkit-scrollbar-thumb {
+      background: #00ff00;
+    }
+    .btn-disabled {
+      background-color: #4a5568;
+      cursor: not-allowed;
+      color: #a0aec0;
+    }
+    .multiplier-final {
+      color: #48bb78;
+      text-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
+    }
+    .mine-cell {
+      background-color: #1a202c;
+      border-radius: 0.375rem;
+      transition: all 0.3s ease-in-out;
+      cursor: default;
+    }
+    .mine-cell.safe {
+      background-image: url(https://www.freeiconspng.com/uploads/yellow-christmas-star-png-18.png);
+      background-size: 70%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #38a169;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(56, 161, 105, 0.7);
+    }
+    .game-console {
+      background-color: #0d1117;
+      border-color: #30363d;
+      height: 8rem;
+    }
+    .game-console p {
+      animation: fadeInConsole 0.3s ease-in;
+      color: #a5d6ff;
+    }
+    .game-console p.success {
+      color: #56d364;
+    }
+    @keyframes fadeInConsole {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .penalty-gate-post {
+      background-color: #a0aec0;
+    }
+    .penalty-target-zone {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease-in-out;
+    }
+    .penalty-target-zone.highlight {
+      background-color: rgba(56, 161, 105, 0.8);
+      border-color: #f6e05e;
+      box-shadow: 0 0 25px rgba(56, 161, 105, 0.9);
+    }
+    .number-signal-display {
+      color: #48bb78;
+      text-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
+    }
+    #chicken-road-viewport {
+      overflow: hidden;
+      background: linear-gradient(to bottom, #1a202c, #2d3748);
+    }
+    .chicken-stove {
+      background-color: #4a5568;
+      border: 2px solid #718096;
+      box-shadow: 0 4px 0 #2d3748;
+    }
+    .locked-card {
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+      background: #1a202c;
+      border: 1px solid #f6e05e;
+      color: #f6e05e;
+      transition: all 0.3s;
+    }
+    .locked-card .card-image {
+      filter: blur(4px);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
 
-<div id="main-content" class="min-h-screen flex flex-col items-center justify-center p-4">
-  <header class="text-center mb-12">
-    <h1 class="text-3xl md:text-5xl tracking-widest cursor-default">
-      <span id="typing-text">PRÉDICTEUR IA</span><span class="cursor"></span>
-    </h1>
-  </header>
-  <button id="openModalBtn" class="bg-transparent border-2 border-green-400 text-green-400 px-8 py-3 text-lg hover:bg-green-400 hover:text-black transition-all duration-300 active:scale-95 shadow-lg shadow-green-500/20 hover:shadow-green-500/40">
-    OBTENIR SIGNAUX IA
-  </button>
-</div>
-
-<div id="app-container" class="hidden min-h-screen container mx-auto p-4 md:p-8">
-  <div class="w-full flex justify-end items-center mb-4">
-    <button id="lotteryBtn" class="shimmer-btn rounded-md px-4 py-2 text-sm mr-4">
-      <i class="fas fa-star mr-2"></i>TIRAGE AU SORT
+  <div id="main-content" class="min-h-screen flex flex-col items-center justify-center p-4">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl md:text-5xl tracking-widest cursor-default">
+        <span id="typing-text">AI PREDICTOR</span><span class="cursor"></span>
+      </h1>
+    </header>
+    <button id="openModalBtn" class="bg-transparent border-2 border-green-400 text-green-400 px-8 py-3 text-lg hover:bg-green-400 hover:text-black transition-all duration-300 active:scale-95 shadow-lg shadow-green-500/20 hover:shadow-green-500/40">
+      GET AI SIGNALS
     </button>
-    <button id="logoutBtn" class="bg-red-600 text-white px-4 py-2 text-sm rounded-md hover:bg-red-500 transition-colors active:scale-95">
-      <i class="fas fa-sign-out-alt mr-2"></i>Déconnexion
-    </button>
   </div>
-  <div id="live-feed-section" class="mb-8">
-    <h3 class="text-center text-xl mb-4 tracking-widest flex items-center justify-center">
-      // MES ÉLÈVES //
-      <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded ml-2 animate-pulse">EN DIRECT</span>
-    </h3>
-    <div id="live-feed-container" class="h-24 bg-black/30 border border-green-800 rounded-md p-2 flex items-center space-x-4 overflow-x-hidden"></div>
-  </div>
-  <div id="signals-section" class="">
-    <h2 class="text-3xl md:text-4xl text-center mb-10 tracking-widest">
-      // SIGNAUX IA //
-    </h2>
-    <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-      <div class="signal-card locked-card bg-[#0d0d0d] border border-yellow-700 rounded-lg overflow-hidden flex flex-col" data-card-type="vip" data-game="vip">
-        <div class="w-full h-48 overflow-hidden relative">
-          <img src="" alt="" class="card-image w-full h-full object-cover transition-all duration-300">
-          <div class="banner-container absolute inset-0 flex items-center justify-center">
-            <div class="absolute w-[150%] bg-red-600 text-white text-center font-bold py-2 -rotate-12 text-sm shadow-lg">
-              CODE D'ACCÈS REQUIS
-            </div>
-          </div>
-        </div>
-        <div class="p-4 flex flex-col flex-grow text-center">
-          <h3 class="card-title text-lg font-bold mb-2 flex-grow text-yellow-300" style="text-shadow: 0 0 8px #f6e05e"></h3>
-          <p id="stats-vip" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-            // Chargement...
-          </p>
-          <button class="w-full mt-auto bg-gray-600 text-gray-400 px-4 py-2 cursor-not-allowed" disabled="">
-            ACTIVER
-          </button>
-        </div>
-      </div>
 
-      <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="aviator">
-        <img src="" alt="" class="card-image w-full h-48 object-cover">
-        <div class="p-4 flex flex-col flex-grow text-center">
-          <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
-          <p id="stats-aviator" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-            // Chargement...
-          </p>
-          <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-            ACTIVER
-          </button>
-        </div>
-      </div>
-
-      <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="mines">
-        <img src="" alt="" class="card-image w-full h-48 object-cover">
-        <div class="p-4 flex flex-col flex-grow text-center">
-          <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
-          <p id="stats-mines" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-            // Chargement...
-          </p>
-          <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-            ACTIVER
-          </button>
-        </div>
-      </div>
-
-      <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="penalty">
-        <img src="" alt="" class="card-image w-full h-48 object-cover">
-        <div class="p-4 flex flex-col flex-grow text-center">
-          <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
-          <p id="stats-penalty" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-            // Chargement...
-          </p>
-          <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-            ACTIVER
-          </button>
-        </div>
-      </div>
-
-      <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="apple">
-        <img src="" alt="" class="card-image w-full h-48 object-cover">
-        <div class="p-4 flex flex-col flex-grow text-center">
-          <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
-          <p id="stats-apple" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-            // Chargement...
-          </p>
-          <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-            ACTIVER
-          </button>
-        </div>
-      </div>
-
-      <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="chicken">
-        <img src="" alt="" class="card-image w-full h-48 object-cover">
-        <div class="p-4 flex flex-col flex-grow text-center">
-          <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
-          <p id="stats-chicken" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-            // Chargement...
-          </p>
-          <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-            ACTIVER
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div id="game-view" class="hidden">
-    <div id="game-screen-vip" class="game-screen hidden flex-col items-center justify-center">
-      <div class="w-full relative min-h-[60vh] flex flex-col items-center justify-center bg-black/30 border border-yellow-500 rounded-md p-8 pt-16 pb-8 text-center">
-        <div class="absolute top-4 left-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h2 class="game-title text-3xl sm:text-4xl text-yellow-300 mb-6 font-bold" style="text-shadow: 0 0 8px #f6e05e"></h2>
-        <div class="max-w-xl text-lg text-gray-300 space-y-4">
-          <p>
-            Félicitations pour l'obtention du prédictéur le plus rare, mon ami !
-          </p>
-          <p>
-            Le prédictéur que vous venez de recevoir utilise les dernières technologies IA pour prédire les paris sportifs !
-          </p>
-          <p>
-            Désormais, grâce à l'IA, vous pouvez prédire le gagnant des événements sportifs avec une précision de 99 % !
-          </p>
-          <p>
-            Nous utilisons la toute dernière IA, disponible uniquement pour nous en accès privé.
-          </p>
-          <p class="font-bold text-green-400">
-            Écrivez-moi pour que je puisse vous donner des prédictions avec notre IA !
-          </p>
-        </div>
-        <a id="vip-send-message-link" href="#" class="mt-8 bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-          ENVOYER UN MESSAGE
-        </a>
-      </div>
-    </div>
-
-    <div id="game-screen-slot" class="game-screen hidden flex-col items-center justify-center">
-      <div class="video-tutorial-section w-full p-4">
-        <div class="flex justify-start w-full mb-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h3 class="text-3xl text-center text-cyan-300 mb-6">
-          Tout d'abord, trouvez un jeu de "Machine à sous"
-        </h3>
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER LES "SLOTS" SUR LE WEB
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="slot-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER LES "SLOTS" SUR L'APPLICATION
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="slot-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-8">
-          <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-            J'AI TROUVÉ LE JEU
-          </button>
-        </div>
-      </div>
-
-      <div class="predictor-section hidden w-full relative min-h-[60vh] flex-col items-center justify-center bg-black/30 border border-green-800 rounded-md p-4 pt-16 pb-8">
-        <div class="absolute top-4 left-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
-        <div class="mb-2 py-4 flex-grow flex items-center justify-center">
-          <p id="slot-signal-display" class="text-3xl sm:text-4xl md:text-5xl font-mono text-center text-white transition-colors duration-500 px-4">
-            TOURNER
-            <span id="slot-number" class="slot-number text-yellow-400" style="text-shadow: 0 0 15px rgba(250, 204, 21, 0.7)">#</span>
-            FOIS
-          </p>
-        </div>
-
-        <p id="slot-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
-
-        <div id="slot-actions-initial" class="slot-actions-initial flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
-          <button id="slot-get-bet-btn" class="slot-get-bet-btn flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-            Obtenir la mise
-          </button>
-          <button id="slot-get-signal-btn" class="slot-get-signal-btn flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-            Obtenir le signal
-          </button>
-        </div>
-
-        <button id="slot-get-another-btn" class="slot-get-another-btn hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-          OBTENIR UN AUTRE SIGNAL
-        </button>
-
-        <div id="slot-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
-          <div></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="game-screen-aviator" class="game-screen hidden flex-col items-center justify-center">
-      <div class="video-tutorial-section w-full p-4">
-        <div class="flex justify-start w-full mb-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h3 class="text-3xl text-center text-cyan-300 mb-6">
-          Tout d'abord, trouvez le jeu "Aviator"
-        </h3>
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "AVIATOR" SUR LE WEB
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="aviator-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "AVIATOR" SUR L'APPLICATION
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="aviator-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-8">
-          <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-            J'AI TROUVÉ LE JEU
-          </button>
-        </div>
-      </div>
-      <div class="predictor-section hidden w-full relative min-h-[60vh] flex flex-col items-center justify-center bg-black/30 border border-green-800 rounded-md p-4 pt-16 pb-8">
-        <div class="absolute top-4 left-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
-          <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="aviator">
-            COMMENT UTILISER LE PRÉDICTEUR
-          </button>
-        </div>
-        <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
-        <div class="mb-2 py-4">
-          <p id="aviator-multiplier" class="text-7xl md:text-9xl font-mono text-center text-white transition-colors duration-500">
-            x1.00
-          </p>
-        </div>
-        <p id="aviator-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
-        <div id="aviator-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
-          <button id="aviator-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-            Obtenir la mise
-          </button>
-          <button id="aviator-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-            Obtenir le signal
-          </button>
-        </div>
-        <button id="aviator-get-another-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-          OBTENIR UN AUTRE SIGNAL
-        </button>
-        <div id="aviator-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
-          <div></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="game-screen-mines" class="game-screen hidden flex-col items-center justify-center">
-      <div class="video-tutorial-section w-full p-4">
-        <div class="flex justify-start w-full mb-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h3 class="text-3xl text-center text-cyan-300 mb-6">
-          Tout d'abord, trouvez le jeu "Mines"
-        </h3>
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "MINES" SUR LE WEB
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="mines-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "MINES" SUR L'APPLICATION
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="mines-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-8">
-          <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-            J'AI TROUVÉ LE JEU
-          </button>
-        </div>
-      </div>
-      <div class="predictor-section hidden w-full relative min-h-[60vh] flex flex-col items-center justify-center bg-black/30 border border-green-800 rounded-md p-4 pt-16 pb-8">
-        <button class="back-to-signals-btn absolute top-4 left-4 text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-          &lt;-- Retour
-        </button>
-        <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
-          <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="mines">
-            COMMENT UTILISER LE PRÉDICTEUR
-          </button>
-        </div>
-        <h3 class="game-title text-3xl sm:text-4xl text-center mb-6 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
-        <div class="flex flex-col sm:flex-row gap-6 mb-6 w-full max-w-lg">
-          <div class="relative flex-1" data-select-id="grid-size">
-            <label class="block text-sm text-gray-400 mb-1">Taille de la grille</label>
-            <button class="custom-select-trigger w-full bg-gray-900 border border-green-700 rounded p-3 flex justify-between items-center">
-              <span class="selected-option">5x5</span><i class="fas fa-chevron-down text-xs"></i>
-            </button>
-            <div class="custom-select-options hidden absolute top-full left-0 right-0 mt-1 bg-gray-900 border border-green-700 rounded-md z-10 overflow-hidden">
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">3x3</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">4x4</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">5x5</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">6x6</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">7x7</div>
-            </div>
-          </div>
-          <div class="relative flex-1" data-select-id="mine-count">
-            <label class="block text-sm text-gray-400 mb-1">Nombre de mines</label>
-            <button class="custom-select-trigger w-full bg-gray-900 border border-green-700 rounded p-3 flex justify-between items-center">
-              <span class="selected-option">3</span><i class="fas fa-chevron-down text-xs"></i>
-            </button>
-            <div class="custom-select-options hidden absolute top-full left-0 right-0 mt-1 bg-gray-900 border border-green-700 rounded-md z-10 overflow-y-auto max-h-48">
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">1</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">2</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">3</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">4</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">5</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">6</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">7</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">10</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">15</div>
-            </div>
-          </div>
-        </div>
-        <div id="mines-grid-container" class="w-full max-w-md aspect-square mb-6"></div>
-        <p id="mines-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold p-2"></p>
-        <div id="mines-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
-          <button id="mines-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-            Obtenir la mise
-          </button>
-          <button id="mines-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-            Obtenir le signal
-          </button>
-        </div>
-        <button id="mines-get-another-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-          OBTENIR UN AUTRE SIGNAL
-        </button>
-        <div id="mines-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
-          <div></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="game-screen-penalty" class="game-screen hidden flex-col items-center justify-center">
-      <div class="video-tutorial-section w-full p-4">
-        <div class="flex justify-start w-full mb-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h3 class="text-3xl text-center text-cyan-300 mb-6">
-          Tout d'abord, trouvez le jeu "Penalty"
-        </h3>
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "PENALTY" SUR LE WEB
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="penalty-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "PENALTY" SUR L'APPLICATION
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="penalty-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-8">
-          <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-            J'AI TROUVÉ LE JEU
-          </button>
-        </div>
-      </div>
-      <div class="predictor-section hidden w-full relative min-h-[60vh] flex flex-col items-center justify-center bg-black/30 border border-green-800 rounded-md p-4 pt-16 pb-8">
-        <button class="back-to-signals-btn absolute top-4 left-4 text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-          &lt;-- Retour
-        </button>
-        <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
-          <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="penalty">
-            COMMENT UTILISER LE PRÉDICTEUR
-          </button>
-        </div>
-        <h3 class="game-title text-3xl sm:text-4xl text-center mb-6 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
-        <div class="relative w-full max-w-lg h-64 md:h-80 bg-gray-900/20 border-2 border-gray-600 mb-6">
-          <div class="penalty-gate-post absolute left-0 top-0 w-2 h-full"></div>
-          <div class="penalty-gate-post absolute right-0 top-0 w-2 h-full"></div>
-          <div class="penalty-gate-post absolute left-0 top-0 w-full h-2"></div>
-          <div data-zone="1" class="penalty-target-zone absolute top-4 left-4 w-16 h-16 md:w-20 md:h-20 rounded-full"></div>
-          <div data-zone="2" class="penalty-target-zone absolute top-4 right-4 w-16 h-16 md:w-20 md:h-20 rounded-full"></div>
-          <div data-zone="3" class="penalty-target-zone absolute top-4 left-1/2 -translate-x-1/2 w-16 h-16 md:w-20 md:h-20 rounded-full"></div>
-          <div data-zone="4" class="penalty-target-zone absolute bottom-4 left-4 w-16 h-16 md:w-20 md:h-20 rounded-full"></div>
-          <div data-zone="5" class="penalty-target-zone absolute bottom-4 right-4 w-16 h-16 md:w-20 md:h-20 rounded-full"></div>
-        </div>
-        <p id="penalty-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
-        <div id="penalty-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
-          <button id="penalty-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-            Obtenir la mise
-          </button>
-          <button id="penalty-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-            Obtenir le signal
-          </button>
-        </div>
-        <button id="penalty-start-new-game-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-6 py-3 text-lg hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md mt-4">
-          Lancer une nouvelle partie
-        </button>
-        <div id="penalty-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
-          <div></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="game-screen-apple" class="game-screen hidden flex-col items-center justify-center">
-      <div class="video-tutorial-section w-full p-4">
-        <div class="flex justify-start w-full mb-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h3 class="text-3xl text-center text-cyan-300 mb-6">
-          Tout d'abord, trouvez le jeu "Apple of Fortune"
-        </h3>
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "APPLE OF FORTUNE" SUR LE WEB
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="apple-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "APPLE OF FORTUNE" SUR L'APPLICATION
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="apple-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-8">
-          <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-            J'AI TROUVÉ LE JEU
-          </button>
-        </div>
-      </div>
-      <div class="predictor-section hidden w-full relative min-h-[60vh] flex flex-col items-center justify-center bg-black/30 border border-green-800 rounded-md p-4 pt-16 pb-8">
-        <button class="back-to-signals-btn absolute top-4 left-4 text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-          &lt;-- Retour
-        </button>
-        <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
-          <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="apple">
-            COMMENT UTILISER LE PRÉDICTEUR
-          </button>
-        </div>
-        <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
-        <div class="flex-grow flex items-center justify-center">
-          <p id="apple-signal-display" class="text-9xl font-mono text-center text-white">
-            #
-          </p>
-        </div>
-        <p id="apple-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
-        <div id="apple-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
-          <button id="apple-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-            Obtenir la mise
-          </button>
-          <button id="apple-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-            Obtenir le signal
-          </button>
-        </div>
-        <button id="apple-start-new-game-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-6 py-3 text-lg hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md mt-4">
-          Lancer une nouvelle partie
-        </button>
-        <div id="apple-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
-          <div></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="game-screen-chicken" class="game-screen hidden flex-col items-center justify-center">
-      <div class="video-tutorial-section w-full p-4">
-        <div class="flex justify-start w-full mb-4">
-          <button class="back-to-signals-btn text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-            &lt;-- Retour
-          </button>
-        </div>
-        <h3 class="text-3xl text-center text-cyan-300 mb-6">
-          Tout d'abord, trouvez le jeu "Chicken Road"
-        </h3>
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "CHICKEN ROAD" SUR LE WEB
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="chicken-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-          <div class="w-full md:w-1/2">
-            <h4 class="text-center mb-2 text-lg">
-              COMMENT TROUVER "CHICKEN ROAD" SUR L'APPLICATION
-            </h4>
-            <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
-              <iframe class="w-full h-full" id="chicken-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-8">
-          <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-            J'AI TROUVÉ LE JEU
-          </button>
-        </div>
-      </div>
-      <div class="predictor-section hidden w-full relative min-h-[60vh] flex flex-col items-center justify-center bg-black/30 border border-green-800 rounded-md p-4 pt-16 pb-8">
-        <button class="back-to-signals-btn absolute top-4 left-4 text-yellow-400 hover:text-yellow-300 transition-colors bg-transparent border border-yellow-400 rounded px-3 py-1 text-sm hover:bg-yellow-400 hover:text-black">
-          &lt;-- Retour
-        </button>
-        <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
-          <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="chicken">
-            COMMENT UTILISER LE PRÉDICTEUR
-          </button>
-        </div>
-        <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
-        <div class="w-full flex justify-center mb-4">
-          <div class="relative w-full max-w-xs" data-select-id="chicken-difficulty">
-            <label class="block text-sm text-gray-400 mb-1 text-center">Difficulté</label>
-            <button class="custom-select-trigger w-full bg-gray-900 border border-green-700 rounded p-3 flex justify-between items-center">
-              <span class="selected-option">Facile</span><i class="fas fa-chevron-down text-xs"></i>
-            </button>
-            <div class="custom-select-options hidden absolute top-full left-0 right-0 mt-1 bg-gray-900 border border-green-700 rounded-md z-10 overflow-hidden">
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">Facile</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">Moyen</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">Difficile</div>
-              <div class="p-2 cursor-pointer hover:bg-green-800/50">Expert</div>
-            </div>
-          </div>
-        </div>
-        <div id="chicken-road-viewport" class="w-full h-24 relative rounded-md border-y-4 border-gray-500">
-          <div id="chicken-road-track" class="h-full relative flex items-center"></div>
-          <img id="chicken-icon" src="https://iili.io/FvIoXhg.webp" class="absolute h-16 w-16 top-1/2" alt="Chicken">
-        </div>
-        <p id="chicken-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
-        <div id="chicken-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
-          <button id="chicken-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-            Obtenir la mise
-          </button>
-          <button id="chicken-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-            Obtenir le signal
-          </button>
-        </div>
-        <button id="chicken-get-another-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-          OBTENIR UN AUTRE SIGNAL
-        </button>
-        <div id="chicken-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
-          <div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="accessModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-  <div id="modalContainer" class="bg-[#0d0d0d] border border-green-500 rounded-lg p-6 md:p-8 w-full max-w-sm relative shadow-2xl shadow-green-500/30">
-    <button id="closeModalBtn" class="absolute top-2 right-3 text-gray-500 hover:text-green-400 text-3xl transition-colors">
-      ×
-    </button>
-    <div id="formContent" class="text-center">
-      <p class="blinking-red text-sm mb-4">
-        // 3 codes d'accès disponibles aujourd'hui
-      </p>
-      <label for="accessCode" class="block text-xl mb-4">Entrez le code d'accès</label>
-      <input type="text" id="accessCode" name="accessCode" class="hacker-input w-full bg-gray-900 border border-green-600 text-green-300 rounded p-3 text-center focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all" placeholder="Code d'accès">
-      <p id="errorMessage" class="text-red-500 h-5 mt-2 text-sm"></p>
-      <button id="validateBtn" class="mt-4 w-full bg-green-600 text-black px-6 py-2 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95">
-        VALIDER
+  <div id="app-container" class="hidden min-h-screen container mx-auto p-4 md:p-8">
+    <div class="w-full flex justify-end items-center mb-4">
+      <button id="lotteryBtn" class="shimmer-btn rounded-md px-4 py-2 text-sm mr-4">
+        <i class="fas fa-star mr-2"></i>LOTTERY
+      </button>
+      <button id="logoutBtn" class="bg-red-600 text-white px-4 py-2 text-sm rounded-md hover:bg-red-500 transition-colors active:scale-95">
+        <i class="fas fa-sign-out-alt mr-2"></i>Logout
       </button>
     </div>
-    <div id="statusContent" class="text-center hidden h-36 flex items-center justify-center">
-      <p id="statusText" class="text-2xl animate-pulse"></p>
-    </div>
-  </div>
-</div>
 
-<div id="videoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden z-50">
-  <div id="videoModalContainer" class="bg-[#0d0d0d] border border-green-500 rounded-lg w-full max-w-2xl relative shadow-2xl shadow-green-500/30">
-    <button id="closeVideoModalBtn" class="absolute -top-3 -right-3 text-black bg-white rounded-full h-8 w-8 flex items-center justify-center hover:bg-gray-200 text-2xl transition-colors z-10">
-      ×
-    </button>
-    <h3 id="videoModalTitle" class="text-white text-xl p-4 text-center"></h3>
-    <div class="aspect-video">
-      <iframe id="youtube-player" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-    </div>
-    <div id="video-navigation" class="p-2 flex justify-center items-center gap-4">
-      <button id="prevVideoBtn" class="text-white disabled:text-gray-600">
-        <i class="fas fa-arrow-left"></i>
-      </button>
-      <span id="video-counter" class="text-sm text-gray-400"></span>
-      <button id="nextVideoBtn" class="text-white disabled:text-gray-600">
-        <i class="fas fa-arrow-right"></i>
-      </button>
-    </div>
-  </div>
-</div>
-
-<div id="promoModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 hidden z-[80]">
-  <div class="bg-[#0d0d0d] border border-yellow-500 rounded-lg p-6 w-full max-w-lg relative shadow-2xl shadow-yellow-500/30 text-center">
-    <button id="closePromoModalBtn" class="absolute top-2 right-3 text-gray-500 hover:text-yellow-400 text-3xl transition-colors">
-      ×
-    </button>
-    <h2 class="text-2xl text-yellow-300 mb-4 font-bold">
-      Super promotion !
-    </h2>
-    <p class="text-gray-300 mb-6">
-      Nous proposons une super promotion sous forme de Roue de la Fortune ! Vous pouvez gagner des prix en argent sur votre carte, un accès privé, des bonus, etc. ! Pour recevoir des codes spéciaux, écrivez-moi le mot "WHEEL999" pour obtenir les instructions sur la façon d'en obtenir un !
-    </p>
-    <button id="openLotteryFromPromoBtn" class="shimmer-btn rounded-md px-8 py-3 text-lg">
-      <i class="fas fa-star mr-2"></i>Aller à la Roue de la Fortune
-    </button>
-  </div>
-</div>
-
-<div id="lotteryModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 hidden z-[60]">
-  <div class="bg-[#0d0d0d] border border-yellow-500 rounded-lg p-4 sm:p-6 md:p-8 w-full max-w-md sm:max-w-lg md:max-w-xl relative shadow-2xl shadow-yellow-500/30 text-center overflow-hidden">
-    <canvas id="confettiCanvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-20"></canvas>
-    <button id="closeLotteryModalBtn" class="absolute top-2 right-3 text-gray-500 hover:text-yellow-400 text-3xl transition-colors z-10">
-      ×
-    </button>
-    <h2 class="text-3xl text-yellow-300 mb-4 font-bold" style="text-shadow: 0 0 8px #f6e05e">
-      Roue de la Fortune
-    </h2>
-    <div id="wheel-container" class="relative w-full max-w-[300px] sm:max-w-[400px] md:max-w-[450px] aspect-square mx-auto my-4 flex items-center justify-center">
-      <div id="wheel-pointer" class="absolute top-1/2 -right-4 -translate-y-1/2 w-0 h-0 border-t-[15px] sm:border-t-[20px] border-t-transparent border-b-[15px] sm:border-b-[20px] border-b-transparent border-l-[25px] sm:border-l-[30px] border-l-red-600 z-10 transform-gpu rotate-180"></div>
-      <canvas id="wheelCanvas"></canvas>
-    </div>
-    <div id="lottery-controls" class="flex flex-col items-center">
-      <label for="lotteryCode" class="block text-lg mb-2 text-gray-300">Entrez votre code spécial</label>
-      <input type="text" id="lotteryCode" class="hacker-input w-full max-w-xs mx-auto bg-gray-900 border border-yellow-600 text-yellow-300 rounded p-3 text-center focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all">
-      <p id="lotteryErrorMessage" class="text-red-500 h-5 mt-2 text-sm"></p>
-      <div class="mt-4 w-full max-w-xs mx-auto flex gap-2">
-        <button id="spinBtn" class="flex-grow bg-yellow-500 text-black px-6 py-3 text-lg hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md font-bold disabled:bg-gray-600 disabled:cursor-not-allowed">
-          LANCER LA ROUE
-        </button>
-        <button id="infoBtn" class="bg-blue-600 text-white px-5 py-3 text-lg hover:bg-blue-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-          <i class="fas fa-info"></i>
-        </button>
-      </div>
-    </div>
-    <div id="lottery-result" class="hidden min-h-[148px] flex flex-col items-center justify-center">
-      <p class="text-lg text-gray-400">Félicitations ! Vous avez gagné :</p>
-      <p id="lotteryResultText" class="text-2xl sm:text-3xl text-yellow-300 font-bold mt-2"></p>
-      <p class="text-lg mt-2 blinking-text font-bold">
-        ÉCRIVEZ-MOI CE QUE VOUS AVEZ GAGNÉ POUR LE RECEVOIR
-      </p>
-      <button id="spinAgainBtn" class="mt-4 w-full max-w-xs mx-auto bg-gray-700 text-yellow-300 px-6 py-2 text-base hover:bg-gray-600 transition-all duration-300 active:scale-95 rounded-md font-bold">
-        Rejouer
-      </button>
-    </div>
-  </div>
-</div>
-
-<div id="infoModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 hidden z-[70]">
-  <div class="bg-[#0d0d0d] border border-blue-500 rounded-lg p-6 w-full max-w-lg relative shadow-2xl shadow-blue-500/30">
-    <button id="closeInfoModalBtn" class="absolute top-2 right-3 text-gray-500 hover:text-blue-400 text-3xl transition-colors">
-      ×
-    </button>
-    <h2 class="text-2xl text-blue-300 mb-6 font-bold text-center">
-      Informations sur les Prix
-    </h2>
-
-    <h3 class="text-lg text-white font-bold mb-2">
-      Probabilités de gain :
-    </h3>
-    <ol class="list-decimal list-inside text-gray-300 space-y-1">
-      <li>
-        <span class="font-bold text-yellow-400">SIGNAUX PERSONNELS DE L'ADMIN</span> - 5%
-      </li>
-      <li>
-        <span class="font-bold text-yellow-400">100$ SUR VOTRE CARTE</span> - 5%
-      </li>
-      <li>ACCÈS PRÉDICTEUR VIP - 15%</li>
-      <li>ACCÈS PRÉDICTEUR SLOTS - 15%</li>
-      <li>BONUS DE DÉPÔT +100% - 20%</li>
-      <li>BONUS DE DÉPÔT +50% - 20%</li>
-      <li>RIEN - 20%</li>
-    </ol>
-
-    <h3 class="text-lg text-white font-bold mt-6 mb-2">
-      COMMENT OBTENIR UN "CODE SPÉCIAL" ?
-    </h3>
-    <p class="text-gray-300">
-      Pour recevoir de nouveaux codes pour la ROUE DE LA FORTUNE, envoyez "WHEEL999" dans le chat avec moi et suivez les instructions.
-    </p>
-    <p class="text-gray-400 text-sm mt-1">
-      Le code ne peut être utilisé qu'une seule fois.
-    </p>
-
-    <h3 class="text-lg text-white font-bold mt-6 mb-2">
-      COMMENTRÉCLAMER VOTRE PRIX ?
-    </h3>
-    <p class="text-gray-300">
-      Pour réclamer votre prix, vous devez m'écrire et m'envoyer une capture d'écran de votre gain. N'essayez pas de tricher, tout est vérifié dans le système.
-    </p>
-  </div>
-</div>
-
-<div id="chat-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
-<div class="fixed bottom-5 right-5 z-50">
-  <button id="chat-toggle-btn" class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-black shadow-lg shadow-green-500/50 hover:scale-110 transition-transform">
-    <i class="fas fa-comments text-3xl"></i>
-  </button>
-  <div id="chat-widget" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 h-[500px] bg-black/80 backdrop-blur-md border-2 border-green-600 rounded-lg flex flex-col">
-    <div class="p-3 flex justify-between items-center border-b border-green-800">
-      <h3 class="text-lg">// CHAT EN DIRECT //</h3>
-      <button id="chat-close-btn" class="text-gray-400 hover:text-green-400">
-        <i class="fas fa-times"></i>
-      </button>
-    </div>
-    <div id="chat-messages" class="flex-1 p-3 overflow-y-auto space-y-3"></div>
-    <div class="p-3 border-t border-green-800">
-      <div class="flex space-x-2">
-        <input type="text" id="chat-input" class="flex-1 bg-gray-900 border border-green-700 rounded px-2 text-sm focus:outline-none focus:ring-1 focus:ring-green-500" placeholder="Votre message...">
-        <button id="chat-send-btn" class="bg-green-600 text-black px-4 py-1 rounded hover:bg-green-500 active:scale-95 disabled:bg-gray-600 disabled:cursor-not-allowed">
-          ENVOYER
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const SCRIPT_BODY = () => {
-      const FEATURE_FLAGS = {
-        "enableLottery": false,
-        "enableBetStep": true
-      };
-      const prizes = [
-        {
-          "text": "ACCÈS\\nVIP",
-          "color": "#8B5CF6",
-          "textColor": "#FFFFFF",
-          "animatedBorder": true,
-          "specialCode": "VIP1"
-        },
-        {
-          "text": "+50%\\nBONUS",
-          "color": "#3B82F6",
-          "textColor": "#FFFFFF",
-          "animatedBorder": false,
-          "specialCode": ""
-        },
-        {
-          "text": "100$\\nSUR CARTE",
-          "color": "#FBBF24",
-          "textColor": "#1F2937",
-          "animatedBorder": true,
-          "specialCode": "CASH"
-        },
-        {
-          "text": "RIEN",
-          "color": "#4B5563",
-          "textColor": "#E5E7EB",
-          "animatedBorder": false,
-          "specialCode": ""
-        },
-        {
-          "text": "ACCÈS\\nSLOT",
-          "color": "#EC4899",
-          "textColor": "#FFFFFF",
-          "animatedBorder": true,
-          "specialCode": "SLOT"
-        }
-      ];
-      const lotteryCodes = {
-        "VIP1": 0,
-        "CASH": 2,
-        "SLOT": 4
-      };
-      const CUSTOM_CONFIG = {
-        "currency": "XOF",
-        "minBet": "1200",
-        "maxBet": "1500",
-        "winnerMultiplier": "100",
-        "vipLink": "https://t.me/Kouadio_hacker_bot"
-      };
-      const CARDS_CONFIG = [
-        {
-          "id": "vip",
-          "title": "PRÉDICTEUR IA VIP",
-          "image": "https://iili.io/KOce6qG.png",
-          "showFindGame": true
-        },
-        {
-          "id": "aviator",
-          "title": "PRÉDICTEUR IA Aviator",
-          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqBdX8SuaC1Ws7ZYuCVQstQ4qRi9A_3SWujg&s",
-          "showFindGame": true
-        },
-        {
-          "id": "mines",
-          "title": "PRÉDICTEUR IA Mines",
-          "image": "https://rotativka.com/en/wp-content/uploads/sites/3/2021/06/Mines-Demo.jpg",
-          "showFindGame": true
-        },
-        {
-          "id": "penalty",
-          "title": "PRÉDICTEUR IA Penalty",
-          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThYP5CGxc52hWd4ToMHI8MIJhun5BEjHh5LQ&s",
-          "showFindGame": true
-        },
-        {
-          "id": "apple",
-          "title": "PRÉDICTEUR IA Apple of Fortune",
-          "image": "https://play-lh.googleusercontent.com/ezAY-TvV3PlhYWLs8k8czRjWWSdBwFtPrw72fNpS8p6wByC0xBG-Dgt0K5ojieZXrg",
-          "showFindGame": true
-        },
-        {
-          "id": "chicken",
-          "title": "PRÉDICTEUR IA Chicken Road",
-          "image": "https://cdn6.aptoide.com/imgs/1/0/2/1023a04c18a7a91673200703af12a58f_icon.png",
-          "showFindGame": true
-        },
-        {
-          "id": "slot-0",
-          "title": "MEGA SLOT GAME",
-          "image": "https://i.ibb.co/37R6F37/slot1.png",
-          "showFindGame": true
-        },
-        {
-          "id": "slot-1",
-          "title": "AUTRE SLOT",
-          "image": "https://i.ibb.co/Vvz1D1M/slot2.png",
-          "showFindGame": false
-        }
-      ];
-      const VIDEO_CONFIG = {
-        "aviator": {
-          "findGame": [
-            { "url": "https://www.youtube.com/embed/VionWpts3F8" },
-            { "url": "https://www.youtube.com/embed/qSmuuD4Kmto" }
-          ],
-          "howToUse": [
-            { "url": "https://www.youtube.com/embed/R9oKm-Yy2h8" }
-          ]
-        },
-        "mines": {
-          "findGame": [
-            { "url": "https://www.youtube.com/embed/lIZc1X4eAlg" },
-            { "url": "https://www.youtube.com/embed/kxK2AmXTbtk" }
-          ],
-          "howToUse": [
-            { "url": "https://www.youtube.com/embed/YnbZbhfRpIo" }
-          ]
-        },
-        "penalty": {
-          "findGame": [
-            { "url": "https://www.youtube.com/embed/ztTUO40WokI" },
-            { "url": "https://www.youtube.com/embed/plJJXi3XWes" }
-          ],
-          "howToUse": [
-            { "url": "https://www.youtube.com/embed/JSOkZujumoM" }
-          ]
-        },
-        "apple": {
-          "findGame": [
-            { "url": "https://www.youtube.com/embed/-RTJcxOE82U" },
-            { "url": "https://www.youtube.com/embed/zE4dHLHK9Mo" }
-          ],
-          "howToUse": [
-            { "url": "https://www.youtube.com/embed/5qRmvocIM8Q" }
-          ]
-        },
-        "chicken": {
-          "findGame": [
-            { "url": "https://www.youtube.com/embed/zMTKdBYz64M" },
-            { "url": "https://www.youtube.com/embed/FpyFq-QMczo" }
-          ],
-          "howToUse": [
-            { "url": "https://www.youtube.com/embed/7pu_wBdoxwg" }
-          ]
-        },
-        "slot": {
-          "findGame": [
-            { "url": "https://www.youtube.com/embed/dQw4w9WgXcQ" },
-            { "url": "https://www.youtube.com/embed/dQw4w9WgXcQ" }
-          ],
-          "howToUse": [
-            { "url": "https://www.youtube.com/embed/dQw4w9WgXcQ" }
-          ]
-        }
-      };
-
-      function generateAndInsertSlotCards() {
-        const slotConfigs = CARDS_CONFIG.filter((c) =>
-          c.id.startsWith("slot-")
-        );
-        if (slotConfigs.length === 0) return;
-
-        let slotsHtml = "";
-        slotConfigs.forEach((slot, index) => {
-          slotsHtml += `
-              <div class="signal-card locked-card bg-[#0d0d0d] border border-fuchsia-500 rounded-lg overflow-hidden flex flex-col" data-card-type="slot" data-game="${slot.id}">
-                <div class="w-full h-48 overflow-hidden relative">
-                  <img src="${slot.image}" alt="${slot.title}" class="card-image w-full h-full object-cover transition-all duration-300"/>
-                  <div class="banner-container absolute inset-0 flex items-center justify-center">
-                    <div class="absolute w-[150%] bg-fuchsia-600 text-white text-center font-bold py-2 -rotate-12 text-sm shadow-lg">
-                      CODE D'ACCÈS REQUIS
-                    </div>
-                  </div>
-                </div>
-                <div class="p-4 flex flex-col flex-grow text-center">
-                  <h3 class="card-title text-lg font-bold mb-2 flex-grow text-fuchsia-300" style="text-shadow: 0 0 8px #d946ef">
-                    ${slot.title}
-                  </h3>
-                  <p id="stats-slot-${index}" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                    // Chargement...
-                  </p>
-                  <button class="w-full mt-auto bg-gray-600 text-gray-400 px-4 py-2 cursor-not-allowed" disabled>
-                    ACTIVER
-                  </button>
-                </div>
+    <div id="signals-section">
+      <h2 class="text-3xl md:text-4xl text-center mb-10 tracking-widest">// AI SIGNALS //</h2>
+      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        
+        <div class="signal-card locked-card bg-[#0d0d0d] border border-yellow-700 rounded-lg overflow-hidden flex flex-col" data-card-type="vip" data-game="vip">
+          <div class="w-full h-48 overflow-hidden relative">
+            <img src="" alt="" class="card-image w-full h-full object-cover">
+            <div class="banner-container absolute inset-0 flex items-center justify-center">
+              <div class="absolute w-[150%] bg-red-600 text-white text-center font-bold py-2 -rotate-12 text-sm shadow-lg">
+                NEED ACCESS CODE
               </div>
-            `;
-        });
+            </div>
+          </div>
+          <div class="p-4 flex flex-col flex-grow text-center">
+            <h3 class="card-title text-lg font-bold mb-2 flex-grow text-yellow-300">VIP PREDICTOR</h3>
+            <button class="w-full mt-auto bg-gray-600 text-gray-400 px-4 py-2 cursor-not-allowed" disabled>LOCKED</button>
+          </div>
+        </div>
 
-        const vipCard = document.querySelector(
-          '[data-card-type="vip"]'
-        );
-        if (vipCard) {
-          vipCard.insertAdjacentHTML("afterend", slotsHtml);
-        }
-      }
+        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="aviator">
+          <img src="" alt="" class="card-image w-full h-48 object-cover">
+          <div class="p-4 flex flex-col flex-grow text-center">
+            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Aviator</h3>
+            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
+          </div>
+        </div>
 
-      function applyCardConfigs() {
-        const staticConfigs = CARDS_CONFIG.filter(
-          (c) => !c.id.startsWith("slot-")
-        );
+        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="mines">
+          <img src="" alt="" class="card-image w-full h-48 object-cover">
+          <div class="p-4 flex flex-col flex-grow text-center">
+            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Mines</h3>
+            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
+          </div>
+        </div>
 
-        staticConfigs.forEach((config) => {
-          const card = document.querySelector(
-            `.signal-card[data-game="${config.id}"]`
-          );
-          if (card) {
-            const titleEl = card.querySelector(".card-title");
-            const imageEl = card.querySelector(".card-image");
-            if (titleEl) titleEl.textContent = config.title;
-            if (imageEl) {
-              imageEl.src = config.image;
-              imageEl.alt = config.title;
-            }
-          }
-        });
+        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="penalty">
+          <img src="" alt="" class="card-image w-full h-48 object-cover">
+          <div class="p-4 flex flex-col flex-grow text-center">
+            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Penalty</h3>
+            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
+          </div>
+        </div>
 
-        const vipLink = document.getElementById(
-          "vip-send-message-link"
-        );
-        if (vipLink) {
-          vipLink.href = CUSTOM_CONFIG.vipLink;
-        }
-      }
+        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="apple">
+          <img src="" alt="" class="card-image w-full h-48 object-cover">
+          <div class="p-4 flex flex-col flex-grow text-center">
+            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Apple of Fortune</h3>
+            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
+          </div>
+        </div>
 
-      const T = {
-        pageTitle: "PRÉDICTEUR IA",
-        mainTitle: "PRÉDICTEUR IA",
-        mainButton: "OBTENIR SIGNAUX IA",
-        topWinners: "// MES ÉLÈVES //",
-        availableSignals: "// SIGNAUX IA //",
-        logoutButton: "Déconnexion",
-        activateButton: "ACTIVER",
-        backButton: "<-- Retour",
-        getBetButton: "Obtenir la mise",
-        getSignalButton: "Obtenir le signal",
-        getAnotherButton: "OBTENIR UN AUTRE SIGNAL",
-        startNewGame: "Lancer une nouvelle partie",
-        howToUse: "COMMENT UTILISER LE PRÉDICTEUR",
-        howToFindGame: "COMMENT TROUVER LE JEU",
-        modalCodesAvailable: "// 3 codes d'accès disponibles aujourd'hui",
-        modalTypeCode: "Entrez le code d'accès",
-        modalPlaceholder: "Code d'accès",
-        modalValidateButton: "VALIDER",
-        analyzingData: "Analyse des données...",
-        accessDenied: "ACCÈS REFUSÉ. CODE INVALIDE.",
-        decryptingSignals: "Déchiffrement des signaux...",
-        accessGranted: "ACCÈS ACCORDÉ",
-        betSuggestion:
-          "Misez un montant de {minBet} {currency} à {maxBet} {currency}",
-        signalRevealed: "Signal IA : 5 cases sûres révélées",
-        signalTargetZone: "Signal IA : Zone cible {zone}",
-        signalTargetZoneWithCount:
-          "Signal IA : Zone cible {zone} ({count} signaux restants)",
-        signalSelectRow: "Signal IA : Sélectionnez la ligne numéro {finalSignal}",
-        signalSelectRowWithCount:
-          "Signal IA : Sélectionnez la ligne numéro {finalSignal} ({count} signaux restants)",
-        signalClickGo: 'SIGNAL IA : CLIQUEZ SUR "ALLER" {signalSteps} FOIS',
-        chatTitle: "// CHAT EN DIRECT //",
-        chatPlaceholder: "Votre message...",
-        chatSendButton: "ENVOYER",
-        chatLimitReached: "Limite de messages atteinte",
-        signalsPerSec: "Signaux/sec :",
-        successRate: "Taux de réussite :",
-        needAnotherCode: "CODE D'ACCÈS REQUIS",
-        gridSize: "Taille de la grille",
-        mineCount: "Nombre de mines",
-        difficulty: "Difficulté",
-        loadingData: "// Chargement...",
-        videoOf: "Vidéo {current} sur {total}",
-        betConsoleMessages: [
-          "Connexion au flux de données...",
-          "Analyse de la volatilité...",
-          "Calcul du ratio risque/récompense...",
-          "Exécution du modèle prédictif v3.4...",
-          "Finalisation du montant de la mise...",
-          "SUCCÈS : Paramètres de mise calculés.",
-        ],
-        aviatorSignalConsoleMessages: [
-          "Analyse de la trajectoire de vol...",
-          "Traitement des vecteurs en temps réel...",
-          "Étalonnage des variations...",
-          "Recoupement des données historiques...",
-          "VERROUILLAGE DU SIGNAL...",
-          "SUCCÈS : Signal multiplicateur acquis.",
-        ],
-        minesSignalConsoleMessages: [
-          "Démarrage du scanner de grille...",
-          "Cartographie de la matrice de probabilité...",
-          "Vérification de l'intrication quantique...",
-          "Identification des zones à faible risque...",
-          "ISOLEMENT DU CHEMIN SÛR...",
-          "SUCCÈS : 5 cases sûres identifiées.",
-        ],
-        penaltySignalConsoleMessages: [
-          "Analyse des réflexes du gardien...",
-          "Calcul de la trajectoire du tir...",
-          "Analyse des conditions de terrain...",
-          "Identification du point faible...",
-          "CIBLE ACQUISE...",
-          "SUCCÈS : Zone de tir optimale prédite.",
-        ],
-        appleSignalConsoleMessages: [
-          "Initialisation de l'algorithme...",
-          "Analyse de l'arbre de probabilités...",
-          "Synchronisation quantique...",
-          "Lecture des schémas de chance...",
-          "TRAITEMENT DU RÉSULTAT...",
-          "SUCCÈS : Résultat favorable déterminé.",
-        ],
-        chickenSignalConsoleMessages: [
-          "Analyse du comportement du poulet...",
-          "Calcul du chemin optimal...",
-          "Évitement des obstacles...",
-          "Prédiction des mouvements...",
-          "TRAVERSÉE DE LA ROUTE...",
-          "SUCCÈS : Chemin sécurisé déterminé.",
-        ],
-        slotSignalConsoleMessages: [
-          "Initialisation de l'algorithme slot v2.1...",
-          "Analyse des probabilités de rouleaux...",
-          "Calcul de la fréquence de déclenchement...",
-          "Vérification des données TRJ...",
-          "VERROUILLAGE DES TOURS...",
-          "SUCCÈS : Nombre optimal de tours acquis.",
-        ],
-        fakeMessages: [
-          "qui a essayé penalty ? des résultats ?",
-          "aviator marche trop bien aujourd'hui déjà un 5x !!",
-          "quelqu'un a des codes promo les gars ??",
-          "est-ce que ça marche vraiment ça a l'air étrange",
-          "admin ajoute les signaux lucky jet stp",
-          "Mines est génial ne soyez juste pas trop gourmands",
-          "quelqu'un vend un compte ? j'achète",
-          "j'arrive pas à comprendre chicken road ya un guide ?",
-          "c'est le meilleur prédictéur que j'ai vu",
-          "dédicace aux rageux j'ai doublé mon capital ce soir",
-          "pourquoi mon code d'accès marche pas",
-          "apple of fortune est trop fort",
-          "je viens de retirer 100$ merci l'IA",
-          "on dirait de la triche mdr",
-          "c'est quoi votre taux de réussite aujourd'hui ?",
-          "penalty a raté une fois pour moi mais toujours en bénéfice",
-          "rappelez-vous de bien gérer vos risques les gars",
-          "mince j'étais à un niveau près sur mines...",
-          "le chat va super vite",
-          "il y a un groupe VIP ?",
-          "mdr quelqu'un pleure dans son coin",
-          "suivez juste le signal et réfléchissez pas trop",
-          "ça fonctionne. tout simplement.",
-          "mon ami m'a parlé de ce site hier",
-          "combien de signaux par jour ?",
-          "je suis nouveau ici ça fonctionne comment ?",
-          "enfin un outil qui marche vraiment",
-          "j'ai besoin de plus de codes d'accès",
-          "je viens d'avoir un 10x sur aviator c'est parti !",
-          "est-ce que c'est sûr à utiliser ?",
-          "le serveur est un peu lent aujourd'hui",
-          "mdr j'ai tout perdu faites attention",
-          "retiré 50 balles pas mal pour commencer",
-          "l'interface est trop stylée on se croit dans un film",
-          "j'aurais dû m'arrêter avant zut",
-          "des français ici ?",
-          "le système de code d'accès est intelligent",
-          "qui est l'admin ici ? j'ai une question",
-          "c'est largement mieux que les canaux telegram d'arnaque",
-          "chicken road est sous-coté mdr c'est drôle",
-          "en attente du prochain signal...",
-          "je tente le tout pour le tout souhaitez-moi bonne chance",
-          "je peux utiliser ça sur mon téléphone ?",
-          "mon cœur bat à 100 à l'heure à chaque fois sur mines",
-          "l'IA doit être incroyable pour prédire ça",
-        ],
-        qaPairs: [
-          {
-            q: "c'est gratuit ?",
-            a: "oui les signaux sont gratuits pour le moment",
-          },
-          {
-            q: "comment avoir un nouveau code d'accès ?",
-            a: "ils sont réinitialisés tous les jours je crois",
-          },
-          {
-            q: "quelqu'un a essayé apple of fortune ? c'est rentable ?",
-            a: "oui mais le risque est élevé",
-          },
-          {
-            q: "mon ami n'arrive pas à accéder au site, il est hors ligne ?",
-            a: "ça marche pour moi essaie avec un vpn",
-          },
-          {
-            q: "que se passe-t-il si je perds ?",
-            a: "ça fait partie du jeu ne mise pas plus que ce que tu peux perdre",
-          },
-          {
-            q: "est-ce que je peux me faire bannir ?",
-            a: "non c'est juste un outil de prédiction pas un hack",
-          },
-          {
-            q: "des conseils pour mines ?",
-            a: "oui commence avec de petites mises et ne sois pas gourmand",
-          },
-          {
-            q: "quelle est la meilleure stratégie pour penalty ?",
-            a: "attends les signaux à forte probabilité ne te précipite pas",
-          },
-          {
-            q: "c'est précis à quel point ?",
-            a: "plutôt bon pour moi environ 8 victoires sur 10",
-          },
-          {
-            q: "il y a une application ?",
-            a: "pas encore mais le site marche très bien sur mobile",
-          },
-          {
-            q: "pourquoi mon message est bloqué ?",
-            a: "les nouveaux utilisateurs ont une limite pour éviter le spam",
-          },
-        ],
-        userReplies: [
-          'hé <span class="font-bold text-red-500">@{username}</span> essaie de t\'entraîner tu vas prendre le coup de main',
-          '<span class="font-bold text-red-500">@{username}</span> il n\'y a pas de stratégie unique l\'IA s\'adapte regarde et apprends',
-        ],
-      };
+        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="chicken">
+          <img src="" alt="" class="card-image w-full h-48 object-cover">
+          <div class="p-4 flex flex-col flex-grow text-center">
+            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Chicken Road</h3>
+            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GAME VIEWS -->
+    <div id="game-view" class="hidden">
+      <!-- Back Button Global -->
+      <button class="back-to-signals-btn mb-4 text-yellow-400 border border-yellow-400 px-3 py-1 rounded hover:bg-yellow-400 hover:text-black transition-all">
+        &lt;-- Back to Signals
+      </button>
+
+      <!-- Aviator Screen -->
+      <div id="game-screen-aviator" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
+        <h3 class="game-title text-3xl font-bold mb-4">Aviator</h3>
+        <p id="aviator-multiplier" class="text-7xl font-mono text-white mb-4">x1.00</p>
+        <p id="aviator-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
+        <div id="aviator-actions-initial" class="flex gap-4">
+          <button id="aviator-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
+          <button id="aviator-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
+        </div>
+        <button id="aviator-get-another-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">GET ANOTHER SIGNAL</button>
+        <div id="aviator-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
+      </div>
+
+      <!-- Mines Screen -->
+      <div id="game-screen-mines" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
+        <h3 class="game-title text-3xl font-bold mb-4">Mines</h3>
+        <div id="mines-grid-container" class="w-full max-w-xs aspect-square mb-6 grid gap-2"></div>
+        <p id="mines-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
+        <div id="mines-actions-initial" class="flex gap-4">
+          <button id="mines-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
+          <button id="mines-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
+        </div>
+        <button id="mines-get-another-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">GET ANOTHER SIGNAL</button>
+        <div id="mines-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
+      </div>
+
+      <!-- Penalty Screen -->
+      <div id="game-screen-penalty" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
+        <h3 class="game-title text-3xl font-bold mb-4">Penalty</h3>
+        <div class="relative w-full max-w-sm h-48 bg-gray-900 border-2 border-gray-600 mb-6">
+          <div data-zone="1" class="penalty-target-zone absolute top-2 left-2 w-12 h-12 rounded-full"></div>
+          <div data-zone="2" class="penalty-target-zone absolute top-2 right-2 w-12 h-12 rounded-full"></div>
+          <div data-zone="3" class="penalty-target-zone absolute top-2 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full"></div>
+          <div data-zone="4" class="penalty-target-zone absolute bottom-2 left-2 w-12 h-12 rounded-full"></div>
+          <div data-zone="5" class="penalty-target-zone absolute bottom-2 right-2 w-12 h-12 rounded-full"></div>
+        </div>
+        <p id="penalty-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
+        <div id="penalty-actions-initial" class="flex gap-4">
+          <button id="penalty-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
+          <button id="penalty-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
+        </div>
+        <button id="penalty-start-new-game-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">Start New Game</button>
+        <div id="penalty-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
+      </div>
+
+      <!-- Apple Screen -->
+      <div id="game-screen-apple" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
+        <h3 class="game-title text-3xl font-bold mb-4">Apple of Fortune</h3>
+        <p id="apple-signal-display" class="text-8xl font-mono text-white mb-4">#</p>
+        <p id="apple-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
+        <div id="apple-actions-initial" class="flex gap-4">
+          <button id="apple-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
+          <button id="apple-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
+        </div>
+        <button id="apple-start-new-game-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">Start New Game</button>
+        <div id="apple-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
+      </div>
+
+      <!-- Chicken Screen -->
+      <div id="game-screen-chicken" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
+        <h3 class="game-title text-3xl font-bold mb-4">Chicken Road</h3>
+        <div id="chicken-road-viewport" class="w-full max-w-md h-24 relative rounded-md border-y-4 border-gray-500 mb-4">
+          <div id="chicken-road-track" class="h-full relative flex items-center"></div>
+          <img id="chicken-icon" src="https://iili.io/FvIoXhg.webp" class="absolute h-12 w-12 top-1/2 -translate-y-1/2 left-2 z-10" alt="Chicken">
+        </div>
+        <p id="chicken-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
+        <div id="chicken-actions-initial" class="flex gap-4">
+          <button id="chicken-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
+          <button id="chicken-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
+        </div>
+        <button id="chicken-get-another-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">GET ANOTHER SIGNAL</button>
+        <div id="chicken-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal Access -->
+  <div id="accessModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div id="modalContainer" class="bg-[#0d0d0d] border border-green-500 rounded-lg p-6 w-full max-w-sm relative">
+      <button id="closeModalBtn" class="absolute top-2 right-3 text-gray-500 hover:text-green-400 text-3xl">×</button>
+      <div id="formContent" class="text-center">
+        <p class="blinking-red text-sm mb-4">// 3 access codes available for today</p>
+        <label for="accessCode" class="block text-xl mb-4">Type access code</label>
+        <input type="text" id="accessCode" class="hacker-input w-full bg-gray-900 border border-green-600 text-green-300 rounded p-3 text-center focus:outline-none" placeholder="Access code">
+        <p id="errorMessage" class="text-red-500 h-5 mt-2 text-sm"></p>
+        <button id="validateBtn" class="mt-4 w-full bg-green-600 text-black px-6 py-2 text-lg hover:bg-green-500 transition-all">VALIDATE</button>
+      </div>
+      <div id="statusContent" class="text-center hidden h-36 flex items-center justify-center">
+        <p id="statusText" class="text-2xl animate-pulse"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
       
-      const mainContent = document.getElementById("main-content"),
-        appContainer = document.getElementById("app-container"),
-        signalsSection = document.getElementById("signals-section"),
-        gameView = document.getElementById("game-view"),
-        openModalBtn = document.getElementById("openModalBtn"),
-        accessModal = document.getElementById("accessModal"),
-        modalContainer = document.getElementById("modalContainer"),
-        closeModalBtn = document.getElementById("closeModalBtn"),
-        accessCodeInput = document.getElementById("accessCode"),
-        validateBtn = document.getElementById("validateBtn"),
-        formContent = document.getElementById("formContent"),
-        statusContent = document.getElementById("statusContent"),
-        statusText = document.getElementById("statusText"),
-        errorMessage = document.getElementById("errorMessage"),
-        chatToggleBtn = document.getElementById("chat-toggle-btn"),
-        chatCloseBtn = document.getElementById("chat-close-btn"),
-        chatWidget = document.getElementById("chat-widget"),
-        chatOverlay = document.getElementById("chat-overlay"),
-        chatMessages = document.getElementById("chat-messages"),
-        chatInput = document.getElementById("chat-input"),
-        chatSendBtn = document.getElementById("chat-send-btn"),
-        logoutBtn = document.getElementById("logoutBtn");
-      let chatInterval;
+      const CUSTOM_CONFIG = {
+        currency: "XOF",
+        minBet: "1200",
+        maxBet: "1500"
+      };
 
-      const aviatorMultiplier = document.getElementById("aviator-multiplier"),
-        aviatorBetSuggestion = document.getElementById("aviator-bet-suggestion"),
-        aviatorGetBetBtn = document.getElementById("aviator-get-bet-btn"),
-        aviatorGetSignalBtn = document.getElementById("aviator-get-signal-btn"),
-        aviatorActionsInitial = document.getElementById("aviator-actions-initial"),
-        aviatorGetAnotherBtn = document.getElementById("aviator-get-another-btn"),
-        aviatorConsoleOutput = document.getElementById("aviator-console");
-      let aviatorSignalCount = parseInt(localStorage.getItem("aviatorSignalCount")) || 0,
-        multiplierAnimation;
+      // Исправлены рабочие ссылки на картинки карт
+      const CARDS_CONFIG = [
+        { id: "vip", title: "VIP PREDICTOR", image: "https://iili.io/KOce6qG.png" },
+        { id: "aviator", title: "Aviator AI", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqBdX8SuaC1Ws7ZYuCVQstQ4qRi9A_3SWujg&s" },
+        { id: "mines", title: "Mines AI", image: "https://rotativka.com/en/wp-content/uploads/sites/3/2021/06/Mines-Demo.jpg" },
+        { id: "penalty", title: "Penalty AI", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThYP5CGxc52hWd4ToMHI8MIJhun5BEjHh5LQ&s" },
+        { id: "apple", title: "Apple of Fortune", image: "https://play-lh.googleusercontent.com/ezAY-TvV3PlhYWLs8k8czRjWWSdBwFtPrw72fNpS8p6wByC0xBG-Dgt0K5ojieZXrg" },
+        { id: "chicken", title: "Chicken Road", image: "https://iili.io/FvIoXhg.webp" } // Исправлена ссылка
+      ];
 
-      const minesGridContainer = document.getElementById("mines-grid-container"),
-        minesBetSuggestion = document.getElementById("mines-bet-suggestion"),
-        minesGetBetBtn = document.getElementById("mines-get-bet-btn"),
-        minesGetSignalBtn = document.getElementById("mines-get-signal-btn"),
-        minesActionsInitial = document.getElementById("mines-actions-initial"),
-        minesGetAnotherBtn = document.getElementById("mines-get-another-btn"),
-        minesConsoleOutput = document.getElementById("mines-console");
-      let minesState = { gridSize: 5, mineCount: 3 };
+      const mainContent = document.getElementById("main-content");
+      const appContainer = document.getElementById("app-container");
+      const signalsSection = document.getElementById("signals-section");
+      const gameView = document.getElementById("game-view");
+      const openModalBtn = document.getElementById("openModalBtn");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const accessModal = document.getElementById("accessModal");
+      const accessCodeInput = document.getElementById("accessCode");
+      const validateBtn = document.getElementById("validateBtn");
+      const errorMessage = document.getElementById("errorMessage");
+      const formContent = document.getElementById("formContent");
+      const statusContent = document.getElementById("statusContent");
+      const statusText = document.getElementById("statusText");
+      const logoutBtn = document.getElementById("logoutBtn");
 
-      const penaltyTargetZones = document.getElementById("game-screen-penalty").querySelectorAll(".penalty-target-zone"),
-        penaltyBetSuggestion = document.getElementById("penalty-bet-suggestion"),
-        penaltyGetBetBtn = document.getElementById("penalty-get-bet-btn"),
-        penaltyGetSignalBtn = document.getElementById("penalty-get-signal-btn"),
-        penaltyActionsInitial = document.getElementById("penalty-actions-initial"),
-        penaltyStartNewGameBtn = document.getElementById("penalty-start-new-game-btn"),
-        penaltyConsoleOutput = document.getElementById("penalty-console");
-      let penaltySignalCountInRound = 0;
-
-      const appleSignalDisplay = document.getElementById("apple-signal-display"),
-        appleBetSuggestion = document.getElementById("apple-bet-suggestion"),
-        appleGetBetBtn = document.getElementById("apple-get-bet-btn"),
-        appleGetSignalBtn = document.getElementById("apple-get-signal-btn"),
-        appleActionsInitial = document.getElementById("apple-actions-initial"),
-        appleStartNewGameBtn = document.getElementById("apple-start-new-game-btn"),
-        appleConsoleOutput = document.getElementById("apple-console");
-      let appleSignalCountInRound = 0;
-
-      const chickenIcon = document.getElementById("chicken-icon"),
-        chickenRoadTrack = document.getElementById("chicken-road-track"),
-        chickenBetSuggestion = document.getElementById("chicken-bet-suggestion"),
-        chickenGetBetBtn = document.getElementById("chicken-get-bet-btn"),
-        chickenGetSignalBtn = document.getElementById("chicken-get-signal-btn"),
-        chickenActionsInitial = document.getElementById("chicken-actions-initial"),
-        chickenGetAnotherBtn = document.getElementById("chicken-get-another-btn"),
-        chickenConsoleOutput = document.getElementById("chicken-console");
-      let chickenState = { difficulty: "Easy", currentStep: 0 };
-      const STOVE_WIDTH = 128;
-
-      function applyVideoConfigs() {
-        for (const gameKey in VIDEO_CONFIG) {
-          const gameVideos = VIDEO_CONFIG[gameKey];
-          if (gameVideos.findGame && gameVideos.findGame.length > 0) {
-            const webIframe = document.getElementById(`${gameKey}-find-game-web-iframe`);
-            if (webIframe && gameVideos.findGame[0]) {
-              webIframe.src = gameVideos.findGame[0].url;
-            }
-
-            const appIframe = document.getElementById(`${gameKey}-find-game-app-iframe`);
-            if (appIframe && gameVideos.findGame[1]) {
-              appIframe.src = gameVideos.findGame[1].url;
-            }
-          }
+      // Применение картинок и заголовков к карточкам
+      CARDS_CONFIG.forEach(config => {
+        const card = document.querySelector(`.signal-card[data-game="${config.id}"]`);
+        if (card) {
+          const title = card.querySelector(".card-title");
+          const img = card.querySelector(".card-image");
+          if (title) title.textContent = config.title;
+          if (img) { img.src = config.image; img.alt = config.title; }
         }
-      }
+      });
 
-      generateAndInsertSlotCards();
-      applyCardConfigs();
-      applyVideoConfigs();
+      // Открытие и закрытие модального окна входа
+      openModalBtn.addEventListener("click", () => accessModal.classList.remove("hidden"));
+      closeModalBtn.addEventListener("click", () => accessModal.classList.add("hidden"));
 
-      if (!FEATURE_FLAGS.enableLottery) {
-        const lotteryBtn = document.getElementById("lotteryBtn");
-        if (lotteryBtn) lotteryBtn.style.display = "none";
-      }
-
-      function applyUnlocks() {
-        const vipUnlocked = localStorage.getItem("vipUnlocked") === "true";
-        const slotUnlocked = localStorage.getItem("slotUnlocked") === "true";
-
-        const vipCard = document.querySelector('[data-card-type="vip"]');
-        if (vipCard && vipUnlocked) {
-          vipCard.classList.remove("locked-card");
-          const bannerContainer = vipCard.querySelector(".banner-container");
-          if (bannerContainer) bannerContainer.remove();
-          const button = vipCard.querySelector("button");
-          button.disabled = false;
-          button.classList.remove("bg-gray-600", "text-gray-400", "cursor-not-allowed");
-          button.classList.add("bg-yellow-500", "text-black", "hover:bg-yellow-400", "active:scale-95", "activate-btn");
-          button.textContent = "ENTRER DANS VIP";
-        }
-
-        const slotCards = document.querySelectorAll('[data-card-type="slot"]');
-        slotCards.forEach((slotCard) => {
-          if (slotCard && slotUnlocked) {
-            slotCard.classList.remove("locked-card");
-            const bannerContainer = slotCard.querySelector(".banner-container");
-            if (bannerContainer) bannerContainer.remove();
-            const button = slotCard.querySelector("button");
-            button.disabled = false;
-            button.classList.remove("bg-gray-600", "text-gray-400", "cursor-not-allowed");
-            button.classList.add("bg-fuchsia-500", "text-black", "hover:bg-fuchsia-400", "active:scale-95", "activate-btn");
-            button.textContent = "ACTIVER";
-          }
-        });
-      }
-
-      function checkAccessSession() {
-        const e = localStorage.getItem("accessGrantedTimestamp");
-        if (e) {
-          const t = new Date().getTime();
-          if (t - parseInt(e) < 144e5) {
-            mainContent.classList.add("hidden");
-            appContainer.classList.remove("hidden");
-            applyUnlocks();
-          } else {
-            localStorage.removeItem("accessGrantedTimestamp");
-            localStorage.removeItem("vipUnlocked");
-            localStorage.removeItem("slotUnlocked");
-          }
-        }
-      }
-
-      const handleValidation = () => {
+      validateBtn.addEventListener("click", () => {
         const code = accessCodeInput.value.trim();
-        let accessGranted = false;
-
-        localStorage.removeItem("vipUnlocked");
-        localStorage.removeItem("slotUnlocked");
-
-        if (code === "1337") {
-          localStorage.setItem("slotUnlocked", "true");
-          accessGranted = true;
-        } else if (code === "8564") {
-          localStorage.setItem("vipUnlocked", "true");
-          accessGranted = true;
-        } else if (code === "2282") {
-          accessGranted = true;
-        }
-
-        if (accessGranted) {
-          localStorage.setItem("accessGrantedTimestamp", new Date().getTime());
+        if (code === "2282" || code === "1337" || code === "8564") {
           formContent.classList.add("hidden");
           statusContent.classList.remove("hidden");
-          statusText.textContent = T.decryptingSignals;
+          statusText.textContent = "Decrypting signals...";
           setTimeout(() => {
-            statusText.textContent = T.accessGranted;
-            statusText.classList.remove("animate-pulse");
+            statusText.textContent = "ACCESS GRANTED";
             setTimeout(() => {
-              closeModal();
+              accessModal.classList.add("hidden");
               mainContent.classList.add("hidden");
               appContainer.classList.remove("hidden");
-              applyUnlocks();
-              if (!sessionStorage.getItem("promoShownThisSession")) {
-                showPromoModal();
-                sessionStorage.setItem("promoShownThisSession", "true");
-              }
-              startPromoInterval();
-            }, 1e3);
-          }, 2500);
+            }, 1000);
+          }, 1500);
         } else {
-          errorMessage.textContent = T.accessDenied;
-          accessCodeInput.value = "";
-          modalContainer.classList.add("shake");
-          setTimeout(() => modalContainer.classList.remove("shake"), 500);
+          errorMessage.textContent = "ACCESS DENIED. CODE INVALID.";
         }
-      };
+      });
 
-      const openModal = () => {
-        accessModal.classList.remove("hidden");
-        setTimeout(() => accessCodeInput.focus(), 50);
-      };
+      logoutBtn.addEventListener("click", () => {
+        appContainer.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+        formContent.classList.remove("hidden");
+        statusContent.classList.add("hidden");
+        accessCodeInput.value = "";
+        errorMessage.textContent = "";
+      });
 
-      const closeModal = () => {
-        accessModal.classList.add("hidden");
-        setTimeout(() => {
-          formContent.classList.remove("hidden");
-          statusContent.classList.add("hidden");
-          statusText.classList.add("animate-pulse");
-          errorMessage.textContent = "";
-          accessCodeInput.value = "";
-        }, 300);
-      };
+      // Настройка кликов на кнопки "ACTIVATE"
+      document.querySelectorAll(".activate-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const card = e.target.closest(".signal-card");
+          const gameId = card.getAttribute("data-game");
+          openGame(gameId);
+        });
+      });
 
-      function runConsoleSimulation(e, t, n) {
-        if (!e) return;
-        const o = e.querySelector("div");
-        if (!o) return;
-        o.innerHTML = "";
-        let a = 0;
-        const s = setInterval(() => {
-          if (a < t.length) {
-            const e = document.createElement("p");
-            (e.textContent = `> ${t[a]}`),
-              t[a].startsWith("SUCCÈS") && e.classList.add("success"),
-              o.appendChild(e),
-              (o.scrollTop = o.scrollHeight),
-              a++;
-          } else clearInterval(s), n && n();
-        }, 300);
+      // Настройка кнопок "Back"
+      document.querySelectorAll(".back-to-signals-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          gameView.classList.add("hidden");
+          signalsSection.classList.remove("hidden");
+        });
+      });
+
+      function openGame(gameId) {
+        signalsSection.classList.add("hidden");
+        gameView.classList.remove("hidden");
+
+        document.querySelectorAll(".game-screen").forEach(screen => screen.classList.add("hidden"));
+
+        const activeScreen = document.getElementById(`game-screen-${gameId}`);
+        if (activeScreen) {
+          activeScreen.classList.remove("hidden");
+          activeScreen.classList.add("flex");
+        }
+        
+        if (gameId === "mines") renderMinesGrid();
+        if (gameId === "chicken") renderChickenStoves();
       }
 
-      function resetAviatorGame() {
-        clearInterval(multiplierAnimation);
-        aviatorMultiplier.textContent = "x1.00";
-        aviatorMultiplier.classList.remove("multiplier-rising", "multiplier-final");
-        aviatorBetSuggestion.textContent = "";
-        if (aviatorConsoleOutput.querySelector("div")) {
-          aviatorConsoleOutput.querySelector("div").innerHTML = "";
-        }
-        aviatorActionsInitial.classList.remove("hidden");
-        aviatorGetAnotherBtn.classList.add("hidden");
-        if (FEATURE_FLAGS.enableBetStep) {
-          aviatorGetBetBtn.style.display = "";
-          aviatorGetBetBtn.disabled = false;
-          aviatorGetBetBtn.classList.remove("btn-disabled");
-          aviatorGetSignalBtn.disabled = true;
-          aviatorGetSignalBtn.classList.add("btn-disabled");
-          aviatorGetSignalBtn.classList.remove("bg-green-600", "text-black", "hover:bg-green-500");
-        } else {
-          aviatorGetBetBtn.style.display = "none";
-          aviatorGetSignalBtn.disabled = false;
-          aviatorGetSignalBtn.classList.remove("btn-disabled");
-          aviatorGetSignalBtn.classList.add("bg-green-600", "text-black", "hover:bg-green-500", "w-full");
-        }
+      // Функция консоли
+      function runConsole(consoleEl, text, callback) {
+        const inner = consoleEl.querySelector(".inner");
+        inner.innerHTML = `<p class="success">> ${text}</p>`;
+        if (callback) callback();
       }
+
+      // --- ИГРА: AVIATOR ---
+      const aviatorGetBetBtn = document.getElementById("aviator-get-bet-btn");
+      const aviatorGetSignalBtn = document.getElementById("aviator-get-signal-btn");
+      const aviatorBetSuggestion = document.getElementById("aviator-bet-suggestion");
+      const aviatorMultiplier = document.getElementById("aviator-multiplier");
 
       aviatorGetBetBtn.addEventListener("click", () => {
-        aviatorGetBetBtn.disabled = true;
-        aviatorGetBetBtn.classList.add("btn-disabled");
-        aviatorBetSuggestion.textContent = T.analyzingData;
-        runConsoleSimulation(aviatorConsoleOutput, T.betConsoleMessages, () => {
-          const e = CUSTOM_CONFIG.minBet,
-            t = CUSTOM_CONFIG.maxBet,
-            n = CUSTOM_CONFIG.currency;
-          aviatorBetSuggestion.textContent = T.betSuggestion
-            .replace("{minBet}", e)
-            .replace("{maxBet}", t)
-            .replace(/{currency}/g, n);
-          aviatorGetSignalBtn.disabled = false;
-          aviatorGetSignalBtn.classList.remove("btn-disabled");
-          aviatorGetSignalBtn.classList.add("bg-green-600", "text-black", "hover:bg-green-500");
-        });
+        aviatorBetSuggestion.textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} - ${CUSTOM_CONFIG.maxBet} ${CUSTOM_CONFIG.currency}`;
+        aviatorGetSignalBtn.disabled = false;
+        aviatorGetSignalBtn.classList.remove("btn-disabled");
+        aviatorGetSignalBtn.classList.add("bg-green-600", "text-black");
       });
 
       aviatorGetSignalBtn.addEventListener("click", () => {
-        if (aviatorGetSignalBtn.disabled) return;
-        aviatorGetSignalBtn.disabled = true;
-        aviatorGetSignalBtn.classList.add("btn-disabled");
-        aviatorBetSuggestion.textContent = T.analyzingData;
-        runConsoleSimulation(aviatorConsoleOutput, T.aviatorSignalConsoleMessages, () => {
-          let e;
-          aviatorSignalCount++;
-          localStorage.setItem("aviatorSignalCount", aviatorSignalCount);
-          e = aviatorSignalCount <= 7 ? 1.2 + 1.2 * Math.random() : 1.01 + 13.99 * Math.random();
-          aviatorBetSuggestion.textContent = "";
-          const t = e.toFixed(2);
-          aviatorMultiplier.textContent = `x${t}`;
-          aviatorMultiplier.classList.remove("multiplier-rising");
-          aviatorMultiplier.classList.add("multiplier-final");
-          aviatorActionsInitial.classList.add("hidden");
-          aviatorGetAnotherBtn.classList.remove("hidden");
-        });
+        const signal = (Math.random() * (4.0 - 1.2) + 1.2).toFixed(2);
+        aviatorMultiplier.textContent = `x${signal}`;
+        runConsole(document.getElementById("aviator-console"), `Signal Acquired: x${signal}`);
       });
 
-      aviatorGetAnotherBtn.addEventListener("click", () => resetAviatorGame());
+      // --- ИГРА: MINES ---
+      function renderMinesGrid() {
+        const container = document.getElementById("mines-grid-container");
+        container.innerHTML = "";
+        container.className = "grid grid-cols-5 gap-2 w-full max-w-xs aspect-square";
+        for (let i = 0; i < 25; i++) {
+          const cell = document.createElement("div");
+          cell.className = "mine-cell flex items-center justify-center h-10 border border-gray-700";
+          container.appendChild(cell);
+        }
+      }
 
-      openModalBtn.addEventListener("click", openModal);
-      closeModalBtn.addEventListener("click", closeModal);
-      validateBtn.addEventListener("click", handleValidation);
-      accessCodeInput.addEventListener("keyup", (e) => {
-        if (e.key === "Enter") handleValidation();
+      document.getElementById("mines-get-bet-btn").addEventListener("click", () => {
+        document.getElementById("mines-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
+        const sigBtn = document.getElementById("mines-get-signal-btn");
+        sigBtn.disabled = false;
+        sigBtn.classList.remove("btn-disabled");
+        sigBtn.classList.add("bg-green-600", "text-black");
       });
 
-      checkAccessSession();
-    };
-    SCRIPT_BODY();
-  });
-</script>
+      document.getElementById("mines-get-signal-btn").addEventListener("click", () => {
+        renderMinesGrid();
+        const cells = document.querySelectorAll(".mine-cell");
+        for (let i = 0; i < 5; i++) {
+          const rand = Math.floor(Math.random() * cells.length);
+          cells[rand].classList.add("safe");
+        }
+        runConsole(document.getElementById("mines-console"), "5 Safe Cells Identified");
+      });
+
+      // --- ИГРА: PENALTY ---
+      document.getElementById("penalty-get-bet-btn").addEventListener("click", () => {
+        document.getElementById("penalty-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
+        const sigBtn = document.getElementById("penalty-get-signal-btn");
+        sigBtn.disabled = false;
+        sigBtn.classList.remove("btn-disabled");
+        sigBtn.classList.add("bg-green-600", "text-black");
+      });
+
+      document.getElementById("penalty-get-signal-btn").addEventListener("click", () => {
+        const zones = document.querySelectorAll(".penalty-target-zone");
+        zones.forEach(z => z.classList.remove("highlight"));
+        const randZone = zones[Math.floor(Math.random() * zones.length)];
+        randZone.classList.add("highlight");
+        runConsole(document.getElementById("penalty-console"), `Target Zone: ${randZone.dataset.zone}`);
+      });
+
+      // --- ИГРА: APPLE ---
+      document.getElementById("apple-get-bet-btn").addEventListener("click", () => {
+        document.getElementById("apple-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
+        const sigBtn = document.getElementById("apple-get-signal-btn");
+        sigBtn.disabled = false;
+        sigBtn.classList.remove("btn-disabled");
+        sigBtn.classList.add("bg-green-600", "text-black");
+      });
+
+      document.getElementById("apple-get-signal-btn").addEventListener("click", () => {
+        const row = Math.floor(Math.random() * 5) + 1;
+        document.getElementById("apple-signal-display").textContent = row;
+        runConsole(document.getElementById("apple-console"), `Selected Column: ${row}`);
+      });
+
+      // --- ИГРА: CHICKEN ROAD ---
+      function renderChickenStoves() {
+        const track = document.getElementById("chicken-road-track");
+        track.innerHTML = "";
+        for (let i = 0; i < 5; i++) {
+          const stove = document.createElement("div");
+          stove.className = "chicken-stove w-12 h-12 rounded-md mx-2 flex-shrink-0";
+          track.appendChild(stove);
+        }
+      }
+
+      document.getElementById("chicken-get-bet-btn").addEventListener("click", () => {
+        document.getElementById("chicken-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
+        const sigBtn = document.getElementById("chicken-get-signal-btn");
+        sigBtn.disabled = false;
+        sigBtn.classList.remove("btn-disabled");
+        sigBtn.classList.add("bg-green-600", "text-black");
+      });
+
+      document.getElementById("chicken-get-signal-btn").addEventListener("click", () => {
+        const steps = Math.floor(Math.random() * 4) + 1;
+        const chicken = document.getElementById("chicken-icon");
+        chicken.style.left = `${steps * 50}px`;
+        runConsole(document.getElementById("chicken-console"), `Safe Path: ${steps} Steps`);
+      });
+
+    });
+  </script>
+</body>
+</html>
