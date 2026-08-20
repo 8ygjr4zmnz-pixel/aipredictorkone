@@ -1,0 +1,249 @@
+<script>
+    // Сохраняем имя текущей выбранной игры
+    let currentGame = '';
+
+    function switchView(targetViewId) {
+        document.querySelectorAll('.app-view').forEach(v => {
+            v.classList.add('hidden');
+            v.classList.remove('flex');
+        });
+        const target = document.getElementById(targetViewId);
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+    }
+
+    function playTerminalSequence(header, lines, callback) {
+        switchView('view-loader');
+        document.getElementById('terminal-header').innerText = header;
+        const terminal = document.getElementById('terminal-output');
+        terminal.innerHTML = ''; 
+
+        let delay = 0;
+        lines.forEach((line, index) => {
+            setTimeout(() => {
+                const p = document.createElement('p');
+                p.innerHTML = line;
+                p.className = index === lines.length - 1 ? "" : "typing-text";
+                
+                if(terminal.lastElementChild) {
+                    terminal.lastElementChild.classList.remove('typing-text');
+                }
+                
+                terminal.appendChild(p);
+            }, delay);
+            delay += 400 + Math.random() * 300; 
+        });
+
+        setTimeout(() => {
+            callback();
+        }, delay + 500);
+    }
+
+    // 0. Manual -> Sync Landing
+    document.getElementById('btn-understand').addEventListener('click', () => {
+        switchView('view-landing');
+    });
+
+    // 1. Initial Sync -> Game Selection
+    document.getElementById('btn-sync').addEventListener('click', () => {
+        const lines = [
+            "[ OK ] Connexion à l'API du serveur...",
+            "[ OK ] Connexion établie. Vérification de l'ID.",
+            "[ OK ] Code promo vérifié.",
+            "[....] Demande des modules de contournement...",
+            "[ OK ] Tous les modules ont été chargés avec succès."
+        ];
+        playTerminalSequence('kraken_sync.exe', lines, () => {
+            switchView('view-games');
+        });
+    });
+
+    // 2. Select Game -> Show Signal
+    document.querySelectorAll('.game-card').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            currentGame = e.currentTarget.dataset.game;
+            generateSignalForGame(currentGame);
+        });
+    });
+
+    // Функция для запуска анимации загрузки и показа сигнала
+    function generateSignalForGame(gameName) {
+        const lines = [
+            `[....] Injection du script dans ${gameName}...`,
+            `[ OK ] Protocole de contournement actif.`,
+            `[....] Collecte des données RNG...`,
+            `<span class='text-green-500'>[ OK ] Hash décrypté. Signal prêt.</span>`
+        ];
+
+        playTerminalSequence(`hack_${gameName.toLowerCase()}.dll`, lines, () => {
+            document.getElementById('target-game-name').innerText = gameName.toUpperCase();
+            renderSignal(gameName);
+            
+            // Меняем счетчик на бесконечность
+            const counter = document.querySelector('#view-signal span.text-white');
+            if (counter) counter.innerText = '∞';
+
+            switchView('view-signal');
+        });
+    }
+
+    // 3. Request Next Signal -> Бесконечная генерация
+    document.getElementById('btn-next-signal').addEventListener('click', () => {
+        if (currentGame) {
+            generateSignalForGame(currentGame);
+        } else {
+            switchView('view-games');
+        }
+    });
+
+    function renderSignal(game) {
+        const container = document.getElementById('signal-container');
+        container.innerHTML = ''; 
+
+        if (game === 'Mines') {
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-5 gap-2 w-full max-w-[200px]';
+            
+            const safeSpots = [];
+            while(safeSpots.length < 4) {
+                let r = Math.floor(Math.random() * 25);
+                if(!safeSpots.includes(r)) safeSpots.push(r);
+            }
+
+            for(let i=0; i<25; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'mine-cell';
+                if(safeSpots.includes(i)) {
+                    cell.classList.add('safe');
+                    cell.innerHTML = '⭐';
+                }
+                grid.appendChild(cell);
+            }
+            container.appendChild(grid);
+        } 
+        else if (game === 'Aviator') {
+            const mult = (1.10 + Math.random() * 3.50).toFixed(2);
+            container.innerHTML = `
+                <div class="text-center">
+                    <p class="text-zinc-500 text-sm font-bold tracking-widest mb-2 uppercase">ENCAISSER À :</p>
+                    <h3 class="text-6xl font-black text-red-500 font-mono drop-shadow-[0_0_20px_rgba(239,68,68,0.5)]">
+                        ${mult}x
+                    </h3>
+                    <p class="text-red-500/80 text-xs mt-3 font-bold uppercase animate-pulse">N'attendez pas plus !</p>
+                </div>
+            `;
+        }
+        else if (game === 'Apple') {
+            const grid = document.createElement('div');
+            grid.className = 'flex flex-col-reverse gap-2 w-full max-w-[220px]'; 
+            
+            for(let row = 0; row < 5; row++) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'grid grid-cols-5 gap-2 w-full';
+                
+                const safeCol = Math.floor(Math.random() * 5);
+                for(let col = 0; col < 5; col++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'mine-cell bg-[#18181b]';
+                    if(col === safeCol) {
+                        cell.classList.add('safe');
+                        cell.innerHTML = '🍏'; 
+                    } else {
+                        cell.innerHTML = '🍎'; 
+                        cell.style.opacity = '0.2'; 
+                    }
+                    rowDiv.appendChild(cell);
+                }
+                grid.appendChild(rowDiv);
+            }
+            container.appendChild(grid);
+        }
+        else if (game === 'Thimbles') {
+            const positions = ['левый', 'центр', 'правый'];
+            const randomPos = Math.floor(Math.random() * 3);
+            
+            let cupHTML = `
+                <div class="text-5xl ${randomPos === 0 ? 'animate-bounce drop-shadow-[0_0_15px_rgba(34,197,94,0.8)]' : 'opacity-30'}">🎩</div>
+                <div class="text-5xl ${randomPos === 1 ? 'animate-bounce drop-shadow-[0_0_15px_rgba(34,197,94,0.8)]' : 'opacity-30'}">🎩</div>
+                <div class="text-5xl ${randomPos === 2 ? 'animate-bounce drop-shadow-[0_0_15px_rgba(34,197,94,0.8)]' : 'opacity-30'}">🎩</div>
+            `;
+
+            container.innerHTML = `
+                <div class="text-center flex flex-col items-center">
+                    <div class="flex gap-4 mb-4">
+                        ${cupHTML}
+                    </div>
+                    <p class="text-green-500 font-bold uppercase tracking-widest text-sm">Balle sous le gobelet N° ${randomPos + 1}</p>
+                </div>
+            `;
+        }
+    }
+
+    const fakeGames = [
+        {name: 'MINES', icon: '💣'}, 
+        {name: 'AVIATOR', icon: '✈️'}, 
+        {name: 'APPLE', icon: '🍏'},
+        {name: 'THIMBLES', icon: '🎩'}
+    ];
+
+    const geoConfigs = [
+        { flag: '🇨🇮', currency: 'XOF', mult: 600 }, 
+        { flag: '🇸🇳', currency: 'XOF', mult: 600 }, 
+        { flag: '🇨🇲', currency: 'XAF', mult: 600 }  
+    ];
+
+    function generateRandomId() {
+        const endDigits = Math.floor(100000 + Math.random() * 900000).toString();
+        return `177***${endDigits}`;
+    }
+
+    function showLiveWin() {
+        const game = fakeGames[Math.floor(Math.random() * fakeGames.length)];
+        const geo = geoConfigs[Math.floor(Math.random() * geoConfigs.length)];
+        
+        const usdAmount = Math.floor(Math.random() * 130) + 20;
+        const localAmount = (usdAmount * geo.mult); 
+        const formattedAmount = '+' + localAmount.toLocaleString('fr-FR') + ' ' + geo.currency;
+
+        const feedContainer = document.getElementById('live-feed');
+        
+        const winItem = document.createElement('div');
+        winItem.className = 'bg-zinc-900/95 backdrop-blur-md border border-zinc-800/80 rounded-xl p-3 shadow-[0_5px_20px_rgba(0,0,0,0.6)] flex items-center gap-3 animate-slide-up transition-all';
+        winItem.innerHTML = `
+            <div class="w-10 h-10 bg-gradient-to-br from-zinc-800 to-black rounded-lg flex items-center justify-center text-xl shadow-inner border border-zinc-700/50">
+                ${game.icon}
+            </div>
+            <div class="flex-1 flex justify-between items-center">
+                <div>
+                    <p class="text-[12px] font-bold text-white tracking-widest font-mono">
+                        ${geo.flag} ID: ${generateRandomId()}
+                    </p>
+                    <p class="text-[10px] text-zinc-400 font-sans uppercase">PIRATAGE ${game.name}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm font-black text-green-400 font-mono">${formattedAmount}</p>
+                </div>
+            </div>
+        `;
+
+        feedContainer.prepend(winItem);
+
+        if (feedContainer.children.length > 3) {
+            const oldestItem = feedContainer.lastElementChild;
+            oldestItem.classList.remove('animate-slide-up');
+            oldestItem.classList.add('animate-fade-out');
+            
+            setTimeout(() => {
+                if(oldestItem.parentNode) {
+                    oldestItem.remove();
+                }
+            }, 400); 
+        }
+    }
+
+    setTimeout(function winLoop() {
+        showLiveWin();
+        const nextDelay = Math.floor(Math.random() * 3500) + 2000; 
+        setTimeout(winLoop, nextDelay);
+    }, 1500);
+</script>
