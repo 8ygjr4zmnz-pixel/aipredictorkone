@@ -1,566 +1,249 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI PREDICTOR</title>
-  
-  <!-- Иконка сайта (Favicon) -->
-  <link rel="icon" type="image/png" href="https://iili.io/FvIoXhg.webp">
+<script>
+    // Сохраняем имя текущей выбранной игры
+    let currentGame = '';
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: "Share Tech Mono", monospace;
-      text-shadow: 0 0 3px rgba(57, 255, 20, 0.4);
-      background-color: #000;
-      overflow-x: hidden;
-      color: rgb(74 222 128 / 1);
+    function switchView(targetViewId) {
+        document.querySelectorAll('.app-view').forEach(v => {
+            v.classList.add('hidden');
+            v.classList.remove('flex');
+        });
+        const target = document.getElementById(targetViewId);
+        target.classList.remove('hidden');
+        target.classList.add('flex');
     }
-    .cursor::after {
-      content: "_";
-      animation: blink 1s step-end infinite;
-    }
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-    .hacker-input:focus {
-      box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
-    }
-    .blinking-red {
-      color: #ef4444;
-      animation: blink-red 1.5s step-end infinite;
-    }
-    @keyframes blink-red {
-      50% { opacity: 0.5; }
-    }
-    .shake {
-      animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-    @keyframes shake {
-      10%, 90% { transform: translate3d(-1px, 0, 0); }
-      20%, 80% { transform: translate3d(2px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-      40%, 60% { transform: translate3d(4px, 0, 0); }
-    }
-    .signal-card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .signal-card:hover:not(.locked-card) {
-      transform: translateY(-5px);
-      box-shadow: 0 0 25px rgba(57, 255, 20, 0.5);
-    }
-    #chat-widget {
-      transition: all 0.3s ease-in-out;
-    }
-    #chat-messages::-webkit-scrollbar {
-      width: 4px;
-    }
-    #chat-messages::-webkit-scrollbar-track {
-      background: #1a1a1a;
-    }
-    #chat-messages::-webkit-scrollbar-thumb {
-      background: #00ff00;
-    }
-    .btn-disabled {
-      background-color: #4a5568;
-      cursor: not-allowed;
-      color: #a0aec0;
-    }
-    .multiplier-final {
-      color: #48bb78;
-      text-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
-    }
-    .mine-cell {
-      background-color: #1a202c;
-      border-radius: 0.375rem;
-      transition: all 0.3s ease-in-out;
-      cursor: default;
-    }
-    .mine-cell.safe {
-      background-image: url(https://www.freeiconspng.com/uploads/yellow-christmas-star-png-18.png);
-      background-size: 70%;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: #38a169;
-      transform: scale(1.05);
-      box-shadow: 0 0 15px rgba(56, 161, 105, 0.7);
-    }
-    .game-console {
-      background-color: #0d1117;
-      border-color: #30363d;
-      height: 8rem;
-    }
-    .game-console p {
-      animation: fadeInConsole 0.3s ease-in;
-      color: #a5d6ff;
-    }
-    .game-console p.success {
-      color: #56d364;
-    }
-    @keyframes fadeInConsole {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .penalty-gate-post {
-      background-color: #a0aec0;
-    }
-    .penalty-target-zone {
-      background-color: rgba(255, 255, 255, 0.1);
-      border: 2px dashed rgba(255, 255, 255, 0.2);
-      transition: all 0.3s ease-in-out;
-    }
-    .penalty-target-zone.highlight {
-      background-color: rgba(56, 161, 105, 0.8);
-      border-color: #f6e05e;
-      box-shadow: 0 0 25px rgba(56, 161, 105, 0.9);
-    }
-    .number-signal-display {
-      color: #48bb78;
-      text-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
-    }
-    #chicken-road-viewport {
-      overflow: hidden;
-      background: linear-gradient(to bottom, #1a202c, #2d3748);
-    }
-    .chicken-stove {
-      background-color: #4a5568;
-      border: 2px solid #718096;
-      box-shadow: 0 4px 0 #2d3748;
-    }
-    .locked-card {
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-    .shimmer-btn {
-      position: relative;
-      overflow: hidden;
-      background: #1a202c;
-      border: 1px solid #f6e05e;
-      color: #f6e05e;
-      transition: all 0.3s;
-    }
-    .locked-card .card-image {
-      filter: blur(4px);
-      transform: scale(1.1);
-    }
-  </style>
-</head>
-<body>
 
-  <div id="main-content" class="min-h-screen flex flex-col items-center justify-center p-4">
-    <header class="text-center mb-12">
-      <h1 class="text-3xl md:text-5xl tracking-widest cursor-default">
-        <span id="typing-text">AI PREDICTOR</span><span class="cursor"></span>
-      </h1>
-    </header>
-    <button id="openModalBtn" class="bg-transparent border-2 border-green-400 text-green-400 px-8 py-3 text-lg hover:bg-green-400 hover:text-black transition-all duration-300 active:scale-95 shadow-lg shadow-green-500/20 hover:shadow-green-500/40">
-      GET AI SIGNALS
-    </button>
-  </div>
+    function playTerminalSequence(header, lines, callback) {
+        switchView('view-loader');
+        document.getElementById('terminal-header').innerText = header;
+        const terminal = document.getElementById('terminal-output');
+        terminal.innerHTML = ''; 
 
-  <div id="app-container" class="hidden min-h-screen container mx-auto p-4 md:p-8">
-    <div class="w-full flex justify-end items-center mb-4">
-      <button id="lotteryBtn" class="shimmer-btn rounded-md px-4 py-2 text-sm mr-4">
-        <i class="fas fa-star mr-2"></i>LOTTERY
-      </button>
-      <button id="logoutBtn" class="bg-red-600 text-white px-4 py-2 text-sm rounded-md hover:bg-red-500 transition-colors active:scale-95">
-        <i class="fas fa-sign-out-alt mr-2"></i>Logout
-      </button>
-    </div>
-
-    <div id="signals-section">
-      <h2 class="text-3xl md:text-4xl text-center mb-10 tracking-widest">// AI SIGNALS //</h2>
-      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-        
-        <div class="signal-card locked-card bg-[#0d0d0d] border border-yellow-700 rounded-lg overflow-hidden flex flex-col" data-card-type="vip" data-game="vip">
-          <div class="w-full h-48 overflow-hidden relative">
-            <img src="" alt="" class="card-image w-full h-full object-cover">
-            <div class="banner-container absolute inset-0 flex items-center justify-center">
-              <div class="absolute w-[150%] bg-red-600 text-white text-center font-bold py-2 -rotate-12 text-sm shadow-lg">
-                NEED ACCESS CODE
-              </div>
-            </div>
-          </div>
-          <div class="p-4 flex flex-col flex-grow text-center">
-            <h3 class="card-title text-lg font-bold mb-2 flex-grow text-yellow-300">VIP PREDICTOR</h3>
-            <button class="w-full mt-auto bg-gray-600 text-gray-400 px-4 py-2 cursor-not-allowed" disabled>LOCKED</button>
-          </div>
-        </div>
-
-        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="aviator">
-          <img src="" alt="" class="card-image w-full h-48 object-cover">
-          <div class="p-4 flex flex-col flex-grow text-center">
-            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Aviator</h3>
-            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
-          </div>
-        </div>
-
-        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="mines">
-          <img src="" alt="" class="card-image w-full h-48 object-cover">
-          <div class="p-4 flex flex-col flex-grow text-center">
-            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Mines</h3>
-            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
-          </div>
-        </div>
-
-        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="penalty">
-          <img src="" alt="" class="card-image w-full h-48 object-cover">
-          <div class="p-4 flex flex-col flex-grow text-center">
-            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Penalty</h3>
-            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
-          </div>
-        </div>
-
-        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="apple">
-          <img src="" alt="" class="card-image w-full h-48 object-cover">
-          <div class="p-4 flex flex-col flex-grow text-center">
-            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Apple of Fortune</h3>
-            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
-          </div>
-        </div>
-
-        <div class="signal-card bg-[#0d0d0d] border border-green-700 rounded-lg overflow-hidden flex flex-col" data-game="chicken">
-          <img src="" alt="" class="card-image w-full h-48 object-cover">
-          <div class="p-4 flex flex-col flex-grow text-center">
-            <h3 class="card-title text-lg font-bold mb-2 flex-grow">Chicken Road</h3>
-            <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all active:scale-95">ACTIVATE</button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- GAME VIEWS -->
-    <div id="game-view" class="hidden">
-      <!-- Back Button Global -->
-      <button class="back-to-signals-btn mb-4 text-yellow-400 border border-yellow-400 px-3 py-1 rounded hover:bg-yellow-400 hover:text-black transition-all">
-        &lt;-- Back to Signals
-      </button>
-
-      <!-- Aviator Screen -->
-      <div id="game-screen-aviator" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
-        <h3 class="game-title text-3xl font-bold mb-4">Aviator</h3>
-        <p id="aviator-multiplier" class="text-7xl font-mono text-white mb-4">x1.00</p>
-        <p id="aviator-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
-        <div id="aviator-actions-initial" class="flex gap-4">
-          <button id="aviator-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
-          <button id="aviator-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
-        </div>
-        <button id="aviator-get-another-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">GET ANOTHER SIGNAL</button>
-        <div id="aviator-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
-      </div>
-
-      <!-- Mines Screen -->
-      <div id="game-screen-mines" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
-        <h3 class="game-title text-3xl font-bold mb-4">Mines</h3>
-        <div id="mines-grid-container" class="w-full max-w-xs aspect-square mb-6 grid gap-2"></div>
-        <p id="mines-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
-        <div id="mines-actions-initial" class="flex gap-4">
-          <button id="mines-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
-          <button id="mines-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
-        </div>
-        <button id="mines-get-another-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">GET ANOTHER SIGNAL</button>
-        <div id="mines-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
-      </div>
-
-      <!-- Penalty Screen -->
-      <div id="game-screen-penalty" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
-        <h3 class="game-title text-3xl font-bold mb-4">Penalty</h3>
-        <div class="relative w-full max-w-sm h-48 bg-gray-900 border-2 border-gray-600 mb-6">
-          <div data-zone="1" class="penalty-target-zone absolute top-2 left-2 w-12 h-12 rounded-full"></div>
-          <div data-zone="2" class="penalty-target-zone absolute top-2 right-2 w-12 h-12 rounded-full"></div>
-          <div data-zone="3" class="penalty-target-zone absolute top-2 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full"></div>
-          <div data-zone="4" class="penalty-target-zone absolute bottom-2 left-2 w-12 h-12 rounded-full"></div>
-          <div data-zone="5" class="penalty-target-zone absolute bottom-2 right-2 w-12 h-12 rounded-full"></div>
-        </div>
-        <p id="penalty-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
-        <div id="penalty-actions-initial" class="flex gap-4">
-          <button id="penalty-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
-          <button id="penalty-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
-        </div>
-        <button id="penalty-start-new-game-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">Start New Game</button>
-        <div id="penalty-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
-      </div>
-
-      <!-- Apple Screen -->
-      <div id="game-screen-apple" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
-        <h3 class="game-title text-3xl font-bold mb-4">Apple of Fortune</h3>
-        <p id="apple-signal-display" class="text-8xl font-mono text-white mb-4">#</p>
-        <p id="apple-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
-        <div id="apple-actions-initial" class="flex gap-4">
-          <button id="apple-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
-          <button id="apple-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
-        </div>
-        <button id="apple-start-new-game-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">Start New Game</button>
-        <div id="apple-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
-      </div>
-
-      <!-- Chicken Screen -->
-      <div id="game-screen-chicken" class="game-screen hidden flex-col items-center justify-center p-4 bg-black/30 border border-green-800 rounded-md">
-        <h3 class="game-title text-3xl font-bold mb-4">Chicken Road</h3>
-        <div id="chicken-road-viewport" class="w-full max-w-md h-24 relative rounded-md border-y-4 border-gray-500 mb-4">
-          <div id="chicken-road-track" class="h-full relative flex items-center"></div>
-          <img id="chicken-icon" src="https://iili.io/FvIoXhg.webp" class="absolute h-12 w-12 top-1/2 -translate-y-1/2 left-2 z-10" alt="Chicken">
-        </div>
-        <p id="chicken-bet-suggestion" class="text-yellow-400 font-bold mb-4 h-6"></p>
-        <div id="chicken-actions-initial" class="flex gap-4">
-          <button id="chicken-get-bet-btn" class="bg-green-600 text-black px-4 py-2 rounded">Get Bet Size</button>
-          <button id="chicken-get-signal-btn" class="px-4 py-2 rounded btn-disabled" disabled>Get Signal</button>
-        </div>
-        <button id="chicken-get-another-btn" class="hidden bg-yellow-500 text-black px-4 py-2 rounded">GET ANOTHER SIGNAL</button>
-        <div id="chicken-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 text-xs font-mono"><div class="inner"></div></div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Modal Access -->
-  <div id="accessModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div id="modalContainer" class="bg-[#0d0d0d] border border-green-500 rounded-lg p-6 w-full max-w-sm relative">
-      <button id="closeModalBtn" class="absolute top-2 right-3 text-gray-500 hover:text-green-400 text-3xl">×</button>
-      <div id="formContent" class="text-center">
-        <p class="blinking-red text-sm mb-4">// 3 access codes available for today</p>
-        <label for="accessCode" class="block text-xl mb-4">Type access code</label>
-        <input type="text" id="accessCode" class="hacker-input w-full bg-gray-900 border border-green-600 text-green-300 rounded p-3 text-center focus:outline-none" placeholder="Access code">
-        <p id="errorMessage" class="text-red-500 h-5 mt-2 text-sm"></p>
-        <button id="validateBtn" class="mt-4 w-full bg-green-600 text-black px-6 py-2 text-lg hover:bg-green-500 transition-all">VALIDATE</button>
-      </div>
-      <div id="statusContent" class="text-center hidden h-36 flex items-center justify-center">
-        <p id="statusText" class="text-2xl animate-pulse"></p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      
-      const CUSTOM_CONFIG = {
-        currency: "XOF",
-        minBet: "1200",
-        maxBet: "1500"
-      };
-
-      // Исправлены рабочие ссылки на картинки карт
-      const CARDS_CONFIG = [
-        { id: "vip", title: "VIP PREDICTOR", image: "https://iili.io/KOce6qG.png" },
-        { id: "aviator", title: "Aviator AI", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqBdX8SuaC1Ws7ZYuCVQstQ4qRi9A_3SWujg&s" },
-        { id: "mines", title: "Mines AI", image: "https://rotativka.com/en/wp-content/uploads/sites/3/2021/06/Mines-Demo.jpg" },
-        { id: "penalty", title: "Penalty AI", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThYP5CGxc52hWd4ToMHI8MIJhun5BEjHh5LQ&s" },
-        { id: "apple", title: "Apple of Fortune", image: "https://play-lh.googleusercontent.com/ezAY-TvV3PlhYWLs8k8czRjWWSdBwFtPrw72fNpS8p6wByC0xBG-Dgt0K5ojieZXrg" },
-        { id: "chicken", title: "Chicken Road", image: "https://iili.io/FvIoXhg.webp" } // Исправлена ссылка
-      ];
-
-      const mainContent = document.getElementById("main-content");
-      const appContainer = document.getElementById("app-container");
-      const signalsSection = document.getElementById("signals-section");
-      const gameView = document.getElementById("game-view");
-      const openModalBtn = document.getElementById("openModalBtn");
-      const closeModalBtn = document.getElementById("closeModalBtn");
-      const accessModal = document.getElementById("accessModal");
-      const accessCodeInput = document.getElementById("accessCode");
-      const validateBtn = document.getElementById("validateBtn");
-      const errorMessage = document.getElementById("errorMessage");
-      const formContent = document.getElementById("formContent");
-      const statusContent = document.getElementById("statusContent");
-      const statusText = document.getElementById("statusText");
-      const logoutBtn = document.getElementById("logoutBtn");
-
-      // Применение картинок и заголовков к карточкам
-      CARDS_CONFIG.forEach(config => {
-        const card = document.querySelector(`.signal-card[data-game="${config.id}"]`);
-        if (card) {
-          const title = card.querySelector(".card-title");
-          const img = card.querySelector(".card-image");
-          if (title) title.textContent = config.title;
-          if (img) { img.src = config.image; img.alt = config.title; }
-        }
-      });
-
-      // Открытие и закрытие модального окна входа
-      openModalBtn.addEventListener("click", () => accessModal.classList.remove("hidden"));
-      closeModalBtn.addEventListener("click", () => accessModal.classList.add("hidden"));
-
-      validateBtn.addEventListener("click", () => {
-        const code = accessCodeInput.value.trim();
-        if (code === "2282" || code === "1337" || code === "8564") {
-          formContent.classList.add("hidden");
-          statusContent.classList.remove("hidden");
-          statusText.textContent = "Decrypting signals...";
-          setTimeout(() => {
-            statusText.textContent = "ACCESS GRANTED";
+        let delay = 0;
+        lines.forEach((line, index) => {
             setTimeout(() => {
-              accessModal.classList.add("hidden");
-              mainContent.classList.add("hidden");
-              appContainer.classList.remove("hidden");
-            }, 1000);
-          }, 1500);
-        } else {
-          errorMessage.textContent = "ACCESS DENIED. CODE INVALID.";
-        }
-      });
-
-      logoutBtn.addEventListener("click", () => {
-        appContainer.classList.add("hidden");
-        mainContent.classList.remove("hidden");
-        formContent.classList.remove("hidden");
-        statusContent.classList.add("hidden");
-        accessCodeInput.value = "";
-        errorMessage.textContent = "";
-      });
-
-      // Настройка кликов на кнопки "ACTIVATE"
-      document.querySelectorAll(".activate-btn").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          const card = e.target.closest(".signal-card");
-          const gameId = card.getAttribute("data-game");
-          openGame(gameId);
+                const p = document.createElement('p');
+                p.innerHTML = line;
+                p.className = index === lines.length - 1 ? "" : "typing-text";
+                
+                if(terminal.lastElementChild) {
+                    terminal.lastElementChild.classList.remove('typing-text');
+                }
+                
+                terminal.appendChild(p);
+            }, delay);
+            delay += 400 + Math.random() * 300; 
         });
-      });
 
-      // Настройка кнопок "Back"
-      document.querySelectorAll(".back-to-signals-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          gameView.classList.add("hidden");
-          signalsSection.classList.remove("hidden");
-        });
-      });
+        setTimeout(() => {
+            callback();
+        }, delay + 500);
+    }
 
-      function openGame(gameId) {
-        signalsSection.classList.add("hidden");
-        gameView.classList.remove("hidden");
-
-        document.querySelectorAll(".game-screen").forEach(screen => screen.classList.add("hidden"));
-
-        const activeScreen = document.getElementById(`game-screen-${gameId}`);
-        if (activeScreen) {
-          activeScreen.classList.remove("hidden");
-          activeScreen.classList.add("flex");
-        }
-        
-        if (gameId === "mines") renderMinesGrid();
-        if (gameId === "chicken") renderChickenStoves();
-      }
-
-      // Функция консоли
-      function runConsole(consoleEl, text, callback) {
-        const inner = consoleEl.querySelector(".inner");
-        inner.innerHTML = `<p class="success">> ${text}</p>`;
-        if (callback) callback();
-      }
-
-      // --- ИГРА: AVIATOR ---
-      const aviatorGetBetBtn = document.getElementById("aviator-get-bet-btn");
-      const aviatorGetSignalBtn = document.getElementById("aviator-get-signal-btn");
-      const aviatorBetSuggestion = document.getElementById("aviator-bet-suggestion");
-      const aviatorMultiplier = document.getElementById("aviator-multiplier");
-
-      aviatorGetBetBtn.addEventListener("click", () => {
-        aviatorBetSuggestion.textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} - ${CUSTOM_CONFIG.maxBet} ${CUSTOM_CONFIG.currency}`;
-        aviatorGetSignalBtn.disabled = false;
-        aviatorGetSignalBtn.classList.remove("btn-disabled");
-        aviatorGetSignalBtn.classList.add("bg-green-600", "text-black");
-      });
-
-      aviatorGetSignalBtn.addEventListener("click", () => {
-        const signal = (Math.random() * (4.0 - 1.2) + 1.2).toFixed(2);
-        aviatorMultiplier.textContent = `x${signal}`;
-        runConsole(document.getElementById("aviator-console"), `Signal Acquired: x${signal}`);
-      });
-
-      // --- ИГРА: MINES ---
-      function renderMinesGrid() {
-        const container = document.getElementById("mines-grid-container");
-        container.innerHTML = "";
-        container.className = "grid grid-cols-5 gap-2 w-full max-w-xs aspect-square";
-        for (let i = 0; i < 25; i++) {
-          const cell = document.createElement("div");
-          cell.className = "mine-cell flex items-center justify-center h-10 border border-gray-700";
-          container.appendChild(cell);
-        }
-      }
-
-      document.getElementById("mines-get-bet-btn").addEventListener("click", () => {
-        document.getElementById("mines-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
-        const sigBtn = document.getElementById("mines-get-signal-btn");
-        sigBtn.disabled = false;
-        sigBtn.classList.remove("btn-disabled");
-        sigBtn.classList.add("bg-green-600", "text-black");
-      });
-
-      document.getElementById("mines-get-signal-btn").addEventListener("click", () => {
-        renderMinesGrid();
-        const cells = document.querySelectorAll(".mine-cell");
-        for (let i = 0; i < 5; i++) {
-          const rand = Math.floor(Math.random() * cells.length);
-          cells[rand].classList.add("safe");
-        }
-        runConsole(document.getElementById("mines-console"), "5 Safe Cells Identified");
-      });
-
-      // --- ИГРА: PENALTY ---
-      document.getElementById("penalty-get-bet-btn").addEventListener("click", () => {
-        document.getElementById("penalty-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
-        const sigBtn = document.getElementById("penalty-get-signal-btn");
-        sigBtn.disabled = false;
-        sigBtn.classList.remove("btn-disabled");
-        sigBtn.classList.add("bg-green-600", "text-black");
-      });
-
-      document.getElementById("penalty-get-signal-btn").addEventListener("click", () => {
-        const zones = document.querySelectorAll(".penalty-target-zone");
-        zones.forEach(z => z.classList.remove("highlight"));
-        const randZone = zones[Math.floor(Math.random() * zones.length)];
-        randZone.classList.add("highlight");
-        runConsole(document.getElementById("penalty-console"), `Target Zone: ${randZone.dataset.zone}`);
-      });
-
-      // --- ИГРА: APPLE ---
-      document.getElementById("apple-get-bet-btn").addEventListener("click", () => {
-        document.getElementById("apple-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
-        const sigBtn = document.getElementById("apple-get-signal-btn");
-        sigBtn.disabled = false;
-        sigBtn.classList.remove("btn-disabled");
-        sigBtn.classList.add("bg-green-600", "text-black");
-      });
-
-      document.getElementById("apple-get-signal-btn").addEventListener("click", () => {
-        const row = Math.floor(Math.random() * 5) + 1;
-        document.getElementById("apple-signal-display").textContent = row;
-        runConsole(document.getElementById("apple-console"), `Selected Column: ${row}`);
-      });
-
-      // --- ИГРА: CHICKEN ROAD ---
-      function renderChickenStoves() {
-        const track = document.getElementById("chicken-road-track");
-        track.innerHTML = "";
-        for (let i = 0; i < 5; i++) {
-          const stove = document.createElement("div");
-          stove.className = "chicken-stove w-12 h-12 rounded-md mx-2 flex-shrink-0";
-          track.appendChild(stove);
-        }
-      }
-
-      document.getElementById("chicken-get-bet-btn").addEventListener("click", () => {
-        document.getElementById("chicken-bet-suggestion").textContent = `Bet amount: ${CUSTOM_CONFIG.minBet} ${CUSTOM_CONFIG.currency}`;
-        const sigBtn = document.getElementById("chicken-get-signal-btn");
-        sigBtn.disabled = false;
-        sigBtn.classList.remove("btn-disabled");
-        sigBtn.classList.add("bg-green-600", "text-black");
-      });
-
-      document.getElementById("chicken-get-signal-btn").addEventListener("click", () => {
-        const steps = Math.floor(Math.random() * 4) + 1;
-        const chicken = document.getElementById("chicken-icon");
-        chicken.style.left = `${steps * 50}px`;
-        runConsole(document.getElementById("chicken-console"), `Safe Path: ${steps} Steps`);
-      });
-
+    // 0. Manual -> Sync Landing
+    document.getElementById('btn-understand').addEventListener('click', () => {
+        switchView('view-landing');
     });
-  </script>
-</body>
-</html>
+
+    // 1. Initial Sync -> Game Selection
+    document.getElementById('btn-sync').addEventListener('click', () => {
+        const lines = [
+            "[ OK ] Connexion à l'API du serveur...",
+            "[ OK ] Connexion établie. Vérification de l'ID.",
+            "[ OK ] Code promo vérifié.",
+            "[....] Demande des modules de contournement...",
+            "[ OK ] Tous les modules ont été chargés avec succès."
+        ];
+        playTerminalSequence('kraken_sync.exe', lines, () => {
+            switchView('view-games');
+        });
+    });
+
+    // 2. Select Game -> Show Signal
+    document.querySelectorAll('.game-card').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            currentGame = e.currentTarget.dataset.game;
+            generateSignalForGame(currentGame);
+        });
+    });
+
+    // Функция для запуска анимации загрузки и показа сигнала
+    function generateSignalForGame(gameName) {
+        const lines = [
+            `[....] Injection du script dans ${gameName}...`,
+            `[ OK ] Protocole de contournement actif.`,
+            `[....] Collecte des données RNG...`,
+            `<span class='text-green-500'>[ OK ] Hash décrypté. Signal prêt.</span>`
+        ];
+
+        playTerminalSequence(`hack_${gameName.toLowerCase()}.dll`, lines, () => {
+            document.getElementById('target-game-name').innerText = gameName.toUpperCase();
+            renderSignal(gameName);
+            
+            // Меняем счетчик на бесконечность
+            const counter = document.querySelector('#view-signal span.text-white');
+            if (counter) counter.innerText = '∞';
+
+            switchView('view-signal');
+        });
+    }
+
+    // 3. Request Next Signal -> Бесконечная генерация
+    document.getElementById('btn-next-signal').addEventListener('click', () => {
+        if (currentGame) {
+            generateSignalForGame(currentGame);
+        } else {
+            switchView('view-games');
+        }
+    });
+
+    function renderSignal(game) {
+        const container = document.getElementById('signal-container');
+        container.innerHTML = ''; 
+
+        if (game === 'Mines') {
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-5 gap-2 w-full max-w-[200px]';
+            
+            const safeSpots = [];
+            while(safeSpots.length < 4) {
+                let r = Math.floor(Math.random() * 25);
+                if(!safeSpots.includes(r)) safeSpots.push(r);
+            }
+
+            for(let i=0; i<25; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'mine-cell';
+                if(safeSpots.includes(i)) {
+                    cell.classList.add('safe');
+                    cell.innerHTML = '⭐';
+                }
+                grid.appendChild(cell);
+            }
+            container.appendChild(grid);
+        } 
+        else if (game === 'Aviator') {
+            const mult = (1.10 + Math.random() * 3.50).toFixed(2);
+            container.innerHTML = `
+                <div class="text-center">
+                    <p class="text-zinc-500 text-sm font-bold tracking-widest mb-2 uppercase">ENCAISSER À :</p>
+                    <h3 class="text-6xl font-black text-red-500 font-mono drop-shadow-[0_0_20px_rgba(239,68,68,0.5)]">
+                        ${mult}x
+                    </h3>
+                    <p class="text-red-500/80 text-xs mt-3 font-bold uppercase animate-pulse">N'attendez pas plus !</p>
+                </div>
+            `;
+        }
+        else if (game === 'Apple') {
+            const grid = document.createElement('div');
+            grid.className = 'flex flex-col-reverse gap-2 w-full max-w-[220px]'; 
+            
+            for(let row = 0; row < 5; row++) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'grid grid-cols-5 gap-2 w-full';
+                
+                const safeCol = Math.floor(Math.random() * 5);
+                for(let col = 0; col < 5; col++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'mine-cell bg-[#18181b]';
+                    if(col === safeCol) {
+                        cell.classList.add('safe');
+                        cell.innerHTML = '🍏'; 
+                    } else {
+                        cell.innerHTML = '🍎'; 
+                        cell.style.opacity = '0.2'; 
+                    }
+                    rowDiv.appendChild(cell);
+                }
+                grid.appendChild(rowDiv);
+            }
+            container.appendChild(grid);
+        }
+        else if (game === 'Thimbles') {
+            const positions = ['левый', 'центр', 'правый'];
+            const randomPos = Math.floor(Math.random() * 3);
+            
+            let cupHTML = `
+                <div class="text-5xl ${randomPos === 0 ? 'animate-bounce drop-shadow-[0_0_15px_rgba(34,197,94,0.8)]' : 'opacity-30'}">🎩</div>
+                <div class="text-5xl ${randomPos === 1 ? 'animate-bounce drop-shadow-[0_0_15px_rgba(34,197,94,0.8)]' : 'opacity-30'}">🎩</div>
+                <div class="text-5xl ${randomPos === 2 ? 'animate-bounce drop-shadow-[0_0_15px_rgba(34,197,94,0.8)]' : 'opacity-30'}">🎩</div>
+            `;
+
+            container.innerHTML = `
+                <div class="text-center flex flex-col items-center">
+                    <div class="flex gap-4 mb-4">
+                        ${cupHTML}
+                    </div>
+                    <p class="text-green-500 font-bold uppercase tracking-widest text-sm">Balle sous le gobelet N° ${randomPos + 1}</p>
+                </div>
+            `;
+        }
+    }
+
+    const fakeGames = [
+        {name: 'MINES', icon: '💣'}, 
+        {name: 'AVIATOR', icon: '✈️'}, 
+        {name: 'APPLE', icon: '🍏'},
+        {name: 'THIMBLES', icon: '🎩'}
+    ];
+
+    const geoConfigs = [
+        { flag: '🇨🇮', currency: 'XOF', mult: 600 }, 
+        { flag: '🇸🇳', currency: 'XOF', mult: 600 }, 
+        { flag: '🇨🇲', currency: 'XAF', mult: 600 }  
+    ];
+
+    function generateRandomId() {
+        const endDigits = Math.floor(100000 + Math.random() * 900000).toString();
+        return `177***${endDigits}`;
+    }
+
+    function showLiveWin() {
+        const game = fakeGames[Math.floor(Math.random() * fakeGames.length)];
+        const geo = geoConfigs[Math.floor(Math.random() * geoConfigs.length)];
+        
+        const usdAmount = Math.floor(Math.random() * 130) + 20;
+        const localAmount = (usdAmount * geo.mult); 
+        const formattedAmount = '+' + localAmount.toLocaleString('fr-FR') + ' ' + geo.currency;
+
+        const feedContainer = document.getElementById('live-feed');
+        
+        const winItem = document.createElement('div');
+        winItem.className = 'bg-zinc-900/95 backdrop-blur-md border border-zinc-800/80 rounded-xl p-3 shadow-[0_5px_20px_rgba(0,0,0,0.6)] flex items-center gap-3 animate-slide-up transition-all';
+        winItem.innerHTML = `
+            <div class="w-10 h-10 bg-gradient-to-br from-zinc-800 to-black rounded-lg flex items-center justify-center text-xl shadow-inner border border-zinc-700/50">
+                ${game.icon}
+            </div>
+            <div class="flex-1 flex justify-between items-center">
+                <div>
+                    <p class="text-[12px] font-bold text-white tracking-widest font-mono">
+                        ${geo.flag} ID: ${generateRandomId()}
+                    </p>
+                    <p class="text-[10px] text-zinc-400 font-sans uppercase">PIRATAGE ${game.name}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm font-black text-green-400 font-mono">${formattedAmount}</p>
+                </div>
+            </div>
+        `;
+
+        feedContainer.prepend(winItem);
+
+        if (feedContainer.children.length > 3) {
+            const oldestItem = feedContainer.lastElementChild;
+            oldestItem.classList.remove('animate-slide-up');
+            oldestItem.classList.add('animate-fade-out');
+            
+            setTimeout(() => {
+                if(oldestItem.parentNode) {
+                    oldestItem.remove();
+                }
+            }, 400); 
+        }
+    }
+
+    setTimeout(function winLoop() {
+        showLiveWin();
+        const nextDelay = Math.floor(Math.random() * 3500) + 2000; 
+        setTimeout(winLoop, nextDelay);
+    }, 1500);
+</script>
