@@ -3,7 +3,7 @@
         
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>AI PREDICTOR</title>
+          <title>PRÉDICTEUR IA</title>
           <script src="https://cdn.tailwindcss.com"></script>
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
           <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -267,32 +267,32 @@
           <div id="main-content" class="min-h-screen flex flex-col items-center justify-center p-4">
             <header class="text-center mb-12">
               <h1 class="text-3xl md:text-5xl tracking-widest cursor-default">
-                <span id="typing-text">AI PREDICTOR</span><span class="cursor"></span>
+                <span id="typing-text">PRÉDICTEUR IA</span><span class="cursor"></span>
               </h1>
             </header>
             <button id="openModalBtn" class="bg-transparent border-2 border-green-400 text-green-400 px-8 py-3 text-lg hover:bg-green-400 hover:text-black transition-all duration-300 active:scale-95 shadow-lg shadow-green-500/20 hover:shadow-green-500/40">
-              GET AI SIGNALS
+              OBTENIR LES SIGNAUX IA
             </button>
           </div>
           <div id="app-container" class="hidden min-h-screen container mx-auto p-4 md:p-8">
             <div class="w-full flex justify-end items-center mb-4">
               <button id="lotteryBtn" class="shimmer-btn rounded-md px-4 py-2 text-sm mr-4">
-                <i class="fas fa-star mr-2"></i>LOTTERY
+                <i class="fas fa-star mr-2"></i>LOTERIE
               </button>
               <button id="logoutBtn" class="bg-red-600 text-white px-4 py-2 text-sm rounded-md hover:bg-red-500 transition-colors active:scale-95">
-                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                <i class="fas fa-sign-out-alt mr-2"></i>Déconnexion
               </button>
             </div>
             <div id="live-feed-section" class="mb-8">
               <h3 class="text-center text-xl mb-4 tracking-widest flex items-center justify-center">
-                // MY STUDENTS //
-                <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded ml-2 animate-pulse">LIVE</span>
+                // MES ÉLÈVES //
+                <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded ml-2 animate-pulse">EN DIRECT</span>
               </h3>
               <div id="live-feed-container" class="h-24 bg-black/30 border border-green-800 rounded-md p-2 flex items-center space-x-4 overflow-x-hidden"></div>
             </div>
             <div id="signals-section" class="">
               <h2 class="text-3xl md:text-4xl text-center mb-10 tracking-widest">
-                // AI SIGNALS //
+                // SIGNAUX IA //
               </h2>
               <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
                 <div class="signal-card locked-card bg-[#0d0d0d] border border-yellow-700 rounded-lg overflow-hidden flex flex-col" data-card-type="vip" data-game="vip">
@@ -300,17 +300,17 @@
                     <img src="" alt="" class="card-image w-full h-full object-cover transition-all duration-300">
                     <div class="banner-container absolute inset-0 flex items-center justify-center">
                       <div class="absolute w-[150%] bg-red-600 text-white text-center font-bold py-2 -rotate-12 text-sm shadow-lg">
-                        NEED ANOTHER ACCESS CODE
+                        BESOIN D’UN AUTRE CODE D’ACCÈS
                       </div>
                     </div>
                   </div>
                   <div class="p-4 flex flex-col flex-grow text-center">
                     <h3 class="card-title text-lg font-bold mb-2 flex-grow text-yellow-300" style="text-shadow: 0 0 8px #f6e05e"></h3>
                     <p id="stats-vip" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                      // Loading data...
+                      // Chargement des données...
                     </p>
                     <button class="w-full mt-auto bg-gray-600 text-gray-400 px-4 py-2 cursor-not-allowed" disabled="">
-                      ACTIVATE
+                      ACTIVER
                     </button>
                   </div>
                 </div>
@@ -320,10 +320,10 @@
                   <div class="p-4 flex flex-col flex-grow text-center">
                     <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
                     <p id="stats-aviator" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                      // Loading data...
+                      // Chargement des données...
                     </p>
                     <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-                      ACTIVATE
+                      ACTIVER
                     </button>
                   </div>
                 </div>
@@ -333,10 +333,10 @@
                   <div class="p-4 flex flex-col flex-grow text-center">
                     <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
                     <p id="stats-mines" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                      // Loading data...
+                      // Chargement des données...
                     </p>
                     <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-                      ACTIVATE
+                      ACTIVER
                     </button>
                   </div>
                 </div>
@@ -346,10 +346,10 @@
                   <div class="p-4 flex flex-col flex-grow text-center">
                     <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
                     <p id="stats-penalty" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                      // Loading data...
+                      // Chargement des données...
                     </p>
                     <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-                      ACTIVATE
+                      ACTIVER
                     </button>
                   </div>
                 </div>
@@ -359,10 +359,10 @@
                   <div class="p-4 flex flex-col flex-grow text-center">
                     <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
                     <p id="stats-apple" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                      // Loading data...
+                      // Chargement des données...
                     </p>
                     <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-                      ACTIVATE
+                      ACTIVER
                     </button>
                   </div>
                 </div>
@@ -372,10 +372,10 @@
                   <div class="p-4 flex flex-col flex-grow text-center">
                     <h3 class="card-title text-lg font-bold mb-2 flex-grow"></h3>
                     <p id="stats-chicken" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                      // Loading data...
+                      // Chargement des données...
                     </p>
                     <button class="activate-btn w-full mt-auto bg-green-600 text-black px-4 py-2 hover:bg-green-500 transition-all duration-300 active:scale-95">
-                      ACTIVATE
+                      ACTIVER
                     </button>
                   </div>
                 </div>
@@ -392,27 +392,27 @@
                   <h2 class="game-title text-3xl sm:text-4xl text-yellow-300 mb-6 font-bold" style="text-shadow: 0 0 8px #f6e05e"></h2>
                   <div class="max-w-xl text-lg text-gray-300 space-y-4">
                     <p>
-                      Congratulations on getting the rarest predictor, my
-                      friend!
+                      Félicitations pour avoir obtenu le prédicteur le plus rare, mon
+                      ami !
                     </p>
                     <p>
-                      The predictor you just received uses the latest AI
-                      technologies to forecast sports bets!
+                      Le prédicteur que tu viens de recevoir utilise les dernières technologies d’IA
+                      pour prédire les paris sportifs !
                     </p>
                     <p>
-                      Now, thanks to AI, you can predict the winner in sports
-                      events with 99% accuracy!
+                      Grâce à l’IA, tu peux maintenant prédire le gagnant des événements sportifs
+                      avec une précision de 99 % !
                     </p>
                     <p>
-                      We use the newest AI, which is only available to us in
-                      private access.
+                      Nous utilisons la toute dernière IA, accessible uniquement en
+                      accès privé.
                     </p>
                     <p class="font-bold text-green-400">
-                      Write to me so I can give you predictions with our AI!
+                      Écris-moi pour que je puisse te donner des prédictions avec notre IA !
                     </p>
                   </div>
                   <a id="vip-send-message-link" href="#" class="mt-8 bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                    SEND MESSAGE
+                    ENVOYER UN MESSAGE
                   </a>
                 </div>
               </div>
@@ -425,12 +425,12 @@
                     </button>
                   </div>
                   <h3 class="text-3xl text-center text-cyan-300 mb-6">
-                    First, find a "Slot" game
+                    Commence par trouver un jeu « Slot »
                   </h3>
                   <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "SLOTS" IN WEB
+                        COMMENT TROUVER « SLOTS » SUR LE WEB
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="slot-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -438,7 +438,7 @@
                     </div>
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "SLOTS" IN APP
+                        COMMENT TROUVER « SLOTS » DANS L’APPLICATION
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="slot-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -447,7 +447,7 @@
                   </div>
                   <div class="text-center mt-8">
                     <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                      I FOUND THE GAME
+                      J’AI TROUVÉ LE JEU
                     </button>
                   </div>
                 </div>
@@ -461,9 +461,9 @@
                   <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
                   <div class="mb-2 py-4 flex-grow flex items-center justify-center">
                     <p id="slot-signal-display" class="text-3xl sm:text-4xl md:text-5xl font-mono text-center text-white transition-colors duration-500 px-4">
-                      SPIN
+                      TOURNE
                       <span id="slot-number" class="slot-number text-yellow-400" style="text-shadow: 0 0 15px rgba(250, 204, 21, 0.7)">#</span>
-                      TIMES
+                      FOIS
                     </p>
                   </div>
 
@@ -471,15 +471,15 @@
 
                   <div id="slot-actions-initial" class="slot-actions-initial flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
                     <button id="slot-get-bet-btn" class="slot-get-bet-btn flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-                      Get Bet Size
+                      Obtenir le montant de la mise
                     </button>
                     <button id="slot-get-signal-btn" class="slot-get-signal-btn flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-                      Get Signal
+                      Obtenir le signal
                     </button>
                   </div>
 
                   <button id="slot-get-another-btn" class="slot-get-another-btn hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-                    GET ANOTHER SIGNAL
+                    OBTENIR UN AUTRE SIGNAL
                   </button>
 
                   <div id="slot-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
@@ -496,12 +496,12 @@
                     </button>
                   </div>
                   <h3 class="text-3xl text-center text-cyan-300 mb-6">
-                    First, find the "Aviator" game
+                    Commence par trouver le jeu « Aviator »
                   </h3>
                   <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "AVIATOR" IN WEB
+                        COMMENT TROUVER « AVIATOR » SUR LE WEB
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="aviator-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -509,7 +509,7 @@
                     </div>
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "AVIATOR" IN APP
+                        COMMENT TROUVER « AVIATOR » DANS L’APPLICATION
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="aviator-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -518,7 +518,7 @@
                   </div>
                   <div class="text-center mt-8">
                     <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                      I FOUND THE GAME
+                      J’AI TROUVÉ LE JEU
                     </button>
                   </div>
                 </div>
@@ -530,7 +530,7 @@
                   </div>
                   <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
                     <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="aviator">
-                      HOW TO USE PREDICTOR
+                      COMMENT UTILISER LE PRÉDICTEUR
                     </button>
                   </div>
                   <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
@@ -542,14 +542,14 @@
                   <p id="aviator-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
                   <div id="aviator-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
                     <button id="aviator-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-                      Get Bet Size
+                      Obtenir le montant de la mise
                     </button>
                     <button id="aviator-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-                      Get Signal
+                      Obtenir le signal
                     </button>
                   </div>
                   <button id="aviator-get-another-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-                    GET ANOTHER SIGNAL
+                    OBTENIR UN AUTRE SIGNAL
                   </button>
                   <div id="aviator-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
                     <div></div>
@@ -565,12 +565,12 @@
                     </button>
                   </div>
                   <h3 class="text-3xl text-center text-cyan-300 mb-6">
-                    First, find the "Mines" game
+                    Commence par trouver le jeu « Mines »
                   </h3>
                   <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "MINES" IN WEB
+                        COMMENT TROUVER « MINES » SUR LE WEB
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="mines-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -578,7 +578,7 @@
                     </div>
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "MINES" IN APP
+                        COMMENT TROUVER « MINES » DANS L’APPLICATION
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="mines-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -587,7 +587,7 @@
                   </div>
                   <div class="text-center mt-8">
                     <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                      I FOUND THE GAME
+                      J’AI TROUVÉ LE JEU
                     </button>
                   </div>
                 </div>
@@ -597,13 +597,13 @@
                   </button>
                   <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
                     <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="mines">
-                      HOW TO USE PREDICTOR
+                      COMMENT UTILISER LE PRÉDICTEUR
                     </button>
                   </div>
                   <h3 class="game-title text-3xl sm:text-4xl text-center mb-6 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
                   <div class="flex flex-col sm:flex-row gap-6 mb-6 w-full max-w-lg">
                     <div class="relative flex-1" data-select-id="grid-size">
-                      <label class="block text-sm text-gray-400 mb-1">Grid Size</label>
+                      <label class="block text-sm text-gray-400 mb-1">Taille de la grille</label>
                       <button class="custom-select-trigger w-full bg-gray-900 border border-green-700 rounded p-3 flex justify-between items-center">
                         <span class="selected-option">5x5</span><i class="fas fa-chevron-down text-xs"></i>
                       </button>
@@ -626,7 +626,7 @@
                       </div>
                     </div>
                     <div class="relative flex-1" data-select-id="mine-count">
-                      <label class="block text-sm text-gray-400 mb-1">Mine Count</label>
+                      <label class="block text-sm text-gray-400 mb-1">Nombre de mines</label>
                       <button class="custom-select-trigger w-full bg-gray-900 border border-green-700 rounded p-3 flex justify-between items-center">
                         <span class="selected-option">3</span><i class="fas fa-chevron-down text-xs"></i>
                       </button>
@@ -665,14 +665,14 @@
                   <p id="mines-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold p-2"></p>
                   <div id="mines-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
                     <button id="mines-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-                      Get Bet Size
+                      Obtenir le montant de la mise
                     </button>
                     <button id="mines-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-                      Get Signal
+                      Obtenir le signal
                     </button>
                   </div>
                   <button id="mines-get-another-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-                    GET ANOTHER SIGNAL
+                    OBTENIR UN AUTRE SIGNAL
                   </button>
                   <div id="mines-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
                     <div></div>
@@ -688,12 +688,12 @@
                     </button>
                   </div>
                   <h3 class="text-3xl text-center text-cyan-300 mb-6">
-                    First, find the "Penalty" game
+                    Commence par trouver le jeu « Penalty »
                   </h3>
                   <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "PENALTY" IN WEB
+                        COMMENT TROUVER « PENALTY » SUR LE WEB
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="penalty-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -701,7 +701,7 @@
                     </div>
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "PENALTY" IN APP
+                        COMMENT TROUVER « PENALTY » DANS L’APPLICATION
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="penalty-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -710,7 +710,7 @@
                   </div>
                   <div class="text-center mt-8">
                     <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                      I FOUND THE GAME
+                      J’AI TROUVÉ LE JEU
                     </button>
                   </div>
                 </div>
@@ -720,7 +720,7 @@
                   </button>
                   <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
                     <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="penalty">
-                      HOW TO USE PREDICTOR
+                      COMMENT UTILISER LE PRÉDICTEUR
                     </button>
                   </div>
                   <h3 class="game-title text-3xl sm:text-4xl text-center mb-6 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
@@ -737,14 +737,14 @@
                   <p id="penalty-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
                   <div id="penalty-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
                     <button id="penalty-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-                      Get Bet Size
+                      Obtenir le montant de la mise
                     </button>
                     <button id="penalty-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-                      Get Signal
+                      Obtenir le signal
                     </button>
                   </div>
                   <button id="penalty-start-new-game-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-6 py-3 text-lg hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md mt-4">
-                    Start New Game
+                    COMMENCER UNE NOUVELLE PARTIE
                   </button>
                   <div id="penalty-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
                     <div></div>
@@ -760,12 +760,12 @@
                     </button>
                   </div>
                   <h3 class="text-3xl text-center text-cyan-300 mb-6">
-                    First, find the "Apple of Fortune" game
+                    Commence par trouver le jeu « Apple of Fortune »
                   </h3>
                   <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "APPLE OF FORTUNE" IN WEB
+                        COMMENT TROUVER « APPLE OF FORTUNE » SUR LE WEB
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="apple-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -773,7 +773,7 @@
                     </div>
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "APPLE OF FORTUNE" IN APP
+                        COMMENT TROUVER « APPLE OF FORTUNE » DANS L’APPLICATION
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="apple-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -782,7 +782,7 @@
                   </div>
                   <div class="text-center mt-8">
                     <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                      I FOUND THE GAME
+                      J’AI TROUVÉ LE JEU
                     </button>
                   </div>
                 </div>
@@ -792,7 +792,7 @@
                   </button>
                   <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
                     <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="apple">
-                      HOW TO USE PREDICTOR
+                      COMMENT UTILISER LE PRÉDICTEUR
                     </button>
                   </div>
                   <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
@@ -804,14 +804,14 @@
                   <p id="apple-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
                   <div id="apple-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
                     <button id="apple-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-                      Get Bet Size
+                      Obtenir le montant de la mise
                     </button>
                     <button id="apple-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-                      Get Signal
+                      Obtenir le signal
                     </button>
                   </div>
                   <button id="apple-start-new-game-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-6 py-3 text-lg hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md mt-4">
-                    Start New Game
+                    COMMENCER UNE NOUVELLE PARTIE
                   </button>
                   <div id="apple-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
                     <div></div>
@@ -827,12 +827,12 @@
                     </button>
                   </div>
                   <h3 class="text-3xl text-center text-cyan-300 mb-6">
-                    First, find the "Chicken Road" game
+                    Commence par trouver le jeu « Chicken Road »
                   </h3>
                   <div class="flex flex-col md:flex-row gap-6 justify-center items-start">
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "CHICKEN ROAD" IN WEB
+                        COMMENT TROUVER « CHICKEN ROAD » SUR LE WEB
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="chicken-find-game-web-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -840,7 +840,7 @@
                     </div>
                     <div class="w-full md:w-1/2">
                       <h4 class="text-center mb-2 text-lg">
-                        HOW TO FIND "CHICKEN ROAD" IN APP
+                        COMMENT TROUVER « CHICKEN ROAD » DANS L’APPLICATION
                       </h4>
                       <div class="aspect-video bg-black border border-cyan-700 rounded-lg overflow-hidden">
                         <iframe class="w-full h-full" id="chicken-find-game-app-iframe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
@@ -849,7 +849,7 @@
                   </div>
                   <div class="text-center mt-8">
                     <button class="i-found-game-btn bg-green-600 text-black px-8 py-3 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                      I FOUND THE GAME
+                      J’AI TROUVÉ LE JEU
                     </button>
                   </div>
                 </div>
@@ -859,28 +859,28 @@
                   </button>
                   <div class="absolute top-4 right-4 flex flex-col sm:flex-row gap-2">
                     <button class="open-video-btn text-orange-400 hover:text-orange-300 bg-transparent border border-orange-400 rounded px-4 py-2 text-base hover:bg-orange-400 hover:text-black font-bold transition-all active:scale-95" data-videos-key="howToUse" data-game-key="chicken">
-                      HOW TO USE PREDICTOR
+                      COMMENT UTILISER LE PRÉDICTEUR
                     </button>
                   </div>
                   <h3 class="game-title text-3xl sm:text-4xl text-center mb-4 px-12 sm:px-0 mt-8 sm:mt-0"></h3>
                   <div class="w-full flex justify-center mb-4">
                     <div class="relative w-full max-w-xs" data-select-id="chicken-difficulty">
-                      <label class="block text-sm text-gray-400 mb-1 text-center">Difficulty</label>
+                      <label class="block text-sm text-gray-400 mb-1 text-center">Difficulté</label>
                       <button class="custom-select-trigger w-full bg-gray-900 border border-green-700 rounded p-3 flex justify-between items-center">
-                        <span class="selected-option">Easy</span><i class="fas fa-chevron-down text-xs"></i>
+                        <span class="selected-option">Facile</span><i class="fas fa-chevron-down text-xs"></i>
                       </button>
                       <div class="custom-select-options hidden absolute top-full left-0 right-0 mt-1 bg-gray-900 border border-green-700 rounded-md z-10 overflow-hidden">
                         <div class="p-2 cursor-pointer hover:bg-green-800/50">
-                          Easy
+                          Facile
                         </div>
                         <div class="p-2 cursor-pointer hover:bg-green-800/50">
-                          Medium
+                          Moyen
                         </div>
                         <div class="p-2 cursor-pointer hover:bg-green-800/50">
-                          Hard
+                          Difficile
                         </div>
                         <div class="p-2 cursor-pointer hover:bg-green-800/50">
-                          Hardcore
+                          Extrême
                         </div>
                       </div>
                     </div>
@@ -892,14 +892,14 @@
                   <p id="chicken-bet-suggestion" class="bet-suggestion-text text-center text-yellow-400 h-8 my-6 text-sm sm:text-xl font-bold px-2"></p>
                   <div id="chicken-actions-initial" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
                     <button id="chicken-get-bet-btn" class="flex-1 bg-green-600 text-black px-4 py-2 text-base hover:bg-green-500 transition-all duration-300 active:scale-95 rounded-md">
-                      Get Bet Size
+                      Obtenir le montant de la mise
                     </button>
                     <button id="chicken-get-signal-btn" class="flex-1 px-4 py-2 text-base transition-all duration-300 active:scale-95 rounded-md btn-disabled" disabled="">
-                      Get Signal
+                      Obtenir le signal
                     </button>
                   </div>
                   <button id="chicken-get-another-btn" class="hidden w-full max-w-md bg-yellow-500 text-black px-4 py-2 text-base hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md">
-                    GET ANOTHER SIGNAL
+                    OBTENIR UN AUTRE SIGNAL
                   </button>
                   <div id="chicken-console" class="game-console w-full max-w-md border rounded-md mt-6 p-2 font-mono text-xs overflow-y-auto">
                     <div></div>
@@ -915,12 +915,12 @@
               </button>
               <div id="formContent" class="text-center">
                 <p class="blinking-red text-sm mb-4">
-                  // 3 access codes available for today
+                  // 3 codes d’accès disponibles aujourd’hui
                 </p>
-                <label for="accessCode" class="block text-xl mb-4">Type access code</label><input type="text" id="accessCode" name="accessCode" class="hacker-input w-full bg-gray-900 border border-green-600 text-green-300 rounded p-3 text-center focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all" placeholder="Access code">
+                <label for="accessCode" class="block text-xl mb-4">Entre le code d’accès</label><input type="text" id="accessCode" name="accessCode" class="hacker-input w-full bg-gray-900 border border-green-600 text-green-300 rounded p-3 text-center focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all" placeholder="Code d’accès">
                 <p id="errorMessage" class="text-red-500 h-5 mt-2 text-sm"></p>
                 <button id="validateBtn" class="mt-4 w-full bg-green-600 text-black px-6 py-2 text-lg hover:bg-green-500 transition-all duration-300 active:scale-95">
-                  VALIDATE
+                  VALIDER
                 </button>
               </div>
               <div id="statusContent" class="text-center hidden h-36 flex items-center justify-center">
@@ -955,16 +955,16 @@
                 ×
               </button>
               <h2 class="text-2xl text-yellow-300 mb-4 font-bold">
-                A Great Promotion!
+                Une super promotion !
               </h2>
               <p class="text-gray-300 mb-6">
-                We have a great promotion in the form of the Wheel of Fortune!
-                You can win cash prizes to your card, private access, bonuses,
-                etc! To receive special codes, write the word "WHEEL999" to me
-                to get instructions on how to obtain a special code!
+                Nous avons une super promotion avec la Roue de la Fortune !
+                Tu peux gagner des récompenses en espèces, un accès privé, des bonus,
+                etc. Pour recevoir des codes spéciaux, écris-moi le mot « WHEEL999 »
+                pour obtenir les instructions et recevoir un code spécial !
               </p>
               <button id="openLotteryFromPromoBtn" class="shimmer-btn rounded-md px-8 py-3 text-lg">
-                <i class="fas fa-star mr-2"></i>Go to Wheel of Fortune
+                <i class="fas fa-star mr-2"></i>Aller à la Roue de la Fortune
               </button>
             </div>
           </div>
@@ -976,19 +976,19 @@
                 ×
               </button>
               <h2 class="text-3xl text-yellow-300 mb-4 font-bold" style="text-shadow: 0 0 8px #f6e05e">
-                Wheel of Fortune
+                Roue de la Fortune
               </h2>
               <div id="wheel-container" class="relative w-full max-w-[300px] sm:max-w-[400px] md:max-w-[450px] aspect-square mx-auto my-4 flex items-center justify-center">
                 <div id="wheel-pointer" class="absolute top-1/2 -right-4 -translate-y-1/2 w-0 h-0 border-t-[15px] sm:border-t-[20px] border-t-transparent border-b-[15px] sm:border-b-[20px] border-b-transparent border-l-[25px] sm:border-l-[30px] border-l-red-600 z-10 transform-gpu rotate-180"></div>
                 <canvas id="wheelCanvas"></canvas>
               </div>
               <div id="lottery-controls" class="flex flex-col items-center">
-                <label for="lotteryCode" class="block text-lg mb-2 text-gray-300">Enter your special code</label>
+                <label for="lotteryCode" class="block text-lg mb-2 text-gray-300">Entre ton code spécial</label>
                 <input type="text" id="lotteryCode" class="hacker-input w-full max-w-xs mx-auto bg-gray-900 border border-yellow-600 text-yellow-300 rounded p-3 text-center focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all">
                 <p id="lotteryErrorMessage" class="text-red-500 h-5 mt-2 text-sm"></p>
                 <div class="mt-4 w-full max-w-xs mx-auto flex gap-2">
                   <button id="spinBtn" class="flex-grow bg-yellow-500 text-black px-6 py-3 text-lg hover:bg-yellow-400 transition-all duration-300 active:scale-95 rounded-md font-bold disabled:bg-gray-600 disabled:cursor-not-allowed">
-                    SPIN THE WHEEL
+                    TOURNER LA ROUE
                   </button>
                   <button id="infoBtn" class="bg-blue-600 text-white px-5 py-3 text-lg hover:bg-blue-500 transition-all duration-300 active:scale-95 rounded-md font-bold">
                     <i class="fas fa-info"></i>
@@ -996,13 +996,13 @@
                 </div>
               </div>
               <div id="lottery-result" class="hidden min-h-[148px] flex flex-col items-center justify-center">
-                <p class="text-lg text-gray-400">Congratulations! You won:</p>
+                <p class="text-lg text-gray-400">Félicitations ! Tu as gagné :</p>
                 <p id="lotteryResultText" class="text-2xl sm:text-3xl text-yellow-300 font-bold mt-2"></p>
                 <p class="text-lg mt-2 blinking-text font-bold">
-                  WRITE TO ME WHAT YOU WON TO GET IT
+                  ÉCRIS-MOI CE QUE TU AS GAGNÉ POUR LE RECEVOIR
                 </p>
                 <button id="spinAgainBtn" class="mt-4 w-full max-w-xs mx-auto bg-gray-700 text-yellow-300 px-6 py-2 text-base hover:bg-gray-600 transition-all duration-300 active:scale-95 rounded-md font-bold">
-                  Spin Again
+                  TOURNER À NOUVEAU
                 </button>
               </div>
             </div>
@@ -1014,47 +1014,47 @@
                 ×
               </button>
               <h2 class="text-2xl text-blue-300 mb-6 font-bold text-center">
-                Prize Information
+                Informations sur les récompenses
               </h2>
 
               <h3 class="text-lg text-white font-bold mb-2">
-                Prize Drop Rates:
+                Probabilités de gain :
               </h3>
               <ol class="list-decimal list-inside text-gray-300 space-y-1">
                 <li>
-                  <span class="font-bold text-yellow-400">PERSONAL SIGNALS FROM ADMIN</span>
+                  <span class="font-bold text-yellow-400">SIGNAUX PERSONNELS DE L’ADMIN</span>
                   - 5%
                 </li>
                 <li>
-                  <span class="font-bold text-yellow-400">100$ TO YOUR CARD</span>
+                  <span class="font-bold text-yellow-400">100 $ SUR TA CARTE</span>
                   - 5%
                 </li>
-                <li>VIP PREDICTOR ACCESS - 15%</li>
-                <li>SLOT PREDICTOR ACCESS - 15%</li>
-                <li>+100% DEPOSIT BONUS - 20%</li>
-                <li>+50% DEPOSIT BONUS - 20%</li>
-                <li>NOTHING - 20%</li>
+                <li>ACCÈS AU PRÉDICTEUR VIP - 15 %</li>
+                <li>ACCÈS AU PRÉDICTEUR SLOT - 15 %</li>
+                <li>+100 % DE BONUS DE DÉPÔT - 20 %</li>
+                <li>+50 % DE BONUS DE DÉPÔT - 20 %</li>
+                <li>RIEN - 20 %</li>
               </ol>
 
               <h3 class="text-lg text-white font-bold mt-6 mb-2">
-                HOW TO GET A "SPECIAL CODE"?
+                COMMENT OBTENIR UN « CODE SPÉCIAL » ?
               </h3>
               <p class="text-gray-300">
-                To receive new codes for the WHEEL OF FORTUNE you need to write
-                "WHEEL999" in the chat with me and get instructions on how to
-                earn a new code.
+                Pour recevoir de nouveaux codes pour la ROUE DE LA FORTUNE, tu dois écrire
+                "WHEEL999" dans le chat avec moi et obtenir les instructions pour
+                obtenir un nouveau code.
               </p>
               <p class="text-gray-400 text-sm mt-1">
-                The code can be used only once.
+                Le code ne peut être utilisé qu’une seule fois.
               </p>
 
               <h3 class="text-lg text-white font-bold mt-6 mb-2">
-                HOW TO CLAIM YOUR PRIZE?
+                COMMENT RÉCUPÉRER TON GAIN ?
               </h3>
               <p class="text-gray-300">
-                To claim your prize, you must write to me and send a screenshot
-                of what you won. Do not try to cheat, I check everything in the
-                system and logs.
+                Pour récupérer ton gain, tu dois m’écrire et envoyer une capture d’écran
+                de ce que tu as gagné. N’essaie pas de tricher, je vérifie tout dans le
+                système et les journaux.
               </p>
             </div>
           </div>
@@ -1066,7 +1066,7 @@
             </button>
             <div id="chat-widget" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 h-[500px] bg-black/80 backdrop-blur-md border-2 border-green-600 rounded-lg flex flex-col">
               <div class="p-3 flex justify-between items-center border-b border-green-800">
-                <h3 class="text-lg">// LIVE CHAT //</h3>
+                <h3 class="text-lg">// CHAT EN DIRECT //</h3>
                 <button id="chat-close-btn" class="text-gray-400 hover:text-green-400">
                   <i class="fas fa-times"></i>
                 </button>
@@ -1074,8 +1074,8 @@
               <div id="chat-messages" class="flex-1 p-3 overflow-y-auto space-y-3"></div>
               <div class="p-3 border-t border-green-800">
                 <div class="flex space-x-2">
-                  <input type="text" id="chat-input" class="flex-1 bg-gray-900 border border-green-700 rounded px-2 text-sm focus:outline-none focus:ring-1 focus:ring-green-500" placeholder="Your message..."><button id="chat-send-btn" class="bg-green-600 text-black px-4 py-1 rounded hover:bg-green-500 active:scale-95 disabled:bg-gray-600 disabled:cursor-not-allowed">
-                    SEND
+                  <input type="text" id="chat-input" class="flex-1 bg-gray-900 border border-green-700 rounded px-2 text-sm focus:outline-none focus:ring-1 focus:ring-green-500" placeholder="Ton message..."><button id="chat-send-btn" class="bg-green-600 text-black px-4 py-1 rounded hover:bg-green-500 active:scale-95 disabled:bg-gray-600 disabled:cursor-not-allowed">
+                    ENVOYER
                   </button>
                 </div>
               </div>
@@ -1141,49 +1141,49 @@
             const CARDS_CONFIG = [
   {
     "id": "vip",
-    "title": "VIP AI PREDICTOR",
+    "title": "VIP PRÉDICTEUR IA",
     "image": "https://iili.io/KOce6qG.png",
     "showFindGame": true
   },
   {
     "id": "aviator",
-    "title": "Aviator AI PREDICTOR",
+    "title": "Aviator PRÉDICTEUR IA",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqBdX8SuaC1Ws7ZYuCVQstQ4qRi9A_3SWujg&s",
     "showFindGame": true
   },
   {
     "id": "mines",
-    "title": "Mines AI PREDICTOR",
+    "title": "Mines PRÉDICTEUR IA",
     "image": "https://rotativka.com/en/wp-content/uploads/sites/3/2021/06/Mines-Demo.jpg",
     "showFindGame": true
   },
   {
     "id": "penalty",
-    "title": "Penalty AI PREDICTOR",
+    "title": "Penalty PRÉDICTEUR IA",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThYP5CGxc52hWd4ToMHI8MIJhun5BEjHh5LQ&s",
     "showFindGame": true
   },
   {
     "id": "apple",
-    "title": "Apple of Fortune AI PREDICTOR",
+    "title": "Apple of Fortune PRÉDICTEUR IA",
     "image": "https://play-lh.googleusercontent.com/ezAY-TvV3PlhYWLs8k8czRjWWSdBwFtPrw72fNpS8p6wByC0xBG-Dgt0K5ojieZXrg",
     "showFindGame": true
   },
   {
     "id": "chicken",
-    "title": "Chicken Road AI PREDICTOR",
+    "title": "Chicken Road PRÉDICTEUR IA",
     "image": "https://cdn6.aptoide.com/imgs/1/0/2/1023a04c18a7a91673200703af12a58f_icon.png",
     "showFindGame": true
   },
   {
     "id": "slot-0",
-    "title": "MEGA SLOT GAME",
+    "title": "JEU DE SLOT MEGA",
     "image": "https://i.ibb.co/37R6F37/slot1.png",
     "showFindGame": true
   },
   {
     "id": "slot-1",
-    "title": "ANOTHER SLOT",
+    "title": "AUTRE SLOT",
     "image": "https://i.ibb.co/Vvz1D1M/slot2.png",
     "showFindGame": false
   }
@@ -1195,7 +1195,7 @@
         "url": "https://www.youtube.com/embed/VionWpts3F8"
       },
       {
-        "url": "https://youtube.com/embed/qSmuuD4Kmto"
+        "url": "https://www.youtube.com/embed/qSmuuD4Kmto"
       }
     ],
     "howToUse": [
@@ -1207,10 +1207,10 @@
   "mines": {
     "findGame": [
       {
-        "url": "https://youtube.com/embed/lIZc1X4eAlg"
+        "url": "https://www.youtube.com/embed/lIZc1X4eAlg"
       },
       {
-        "url": "https://youtube.com/embed/kxK2AmXTbtk"
+        "url": "https://www.youtube.com/embed/kxK2AmXTbtk"
       }
     ],
     "howToUse": [
@@ -1222,10 +1222,10 @@
   "penalty": {
     "findGame": [
       {
-        "url": "https://youtube.com/embed/ztTUO40WokI"
+        "url": "https://www.youtube.com/embed/ztTUO40WokI"
       },
       {
-        "url": "https://youtube.com/embed/plJJXi3XWes"
+        "url": "https://www.youtube.com/embed/plJJXi3XWes"
       }
     ],
     "howToUse": [
@@ -1237,10 +1237,10 @@
   "apple": {
     "findGame": [
       {
-        "url": "https://youtube.com/embed/-RTJcxOE82U"
+        "url": "https://www.youtube.com/embed/-RTJcxOE82U"
       },
       {
-        "url": "https://youtube.com/embed/zE4dHLHK9Mo"
+        "url": "https://www.youtube.com/embed/zE4dHLHK9Mo"
       }
     ],
     "howToUse": [
@@ -1252,10 +1252,10 @@
   "chicken": {
     "findGame": [
       {
-        "url": "https://youtube.com/embed/zMTKdBYz64M"
+        "url": "https://www.youtube.com/embed/zMTKdBYz64M"
       },
       {
-        "url": "https://youtube.com/embed/FpyFq-QMczo"
+        "url": "https://www.youtube.com/embed/FpyFq-QMczo"
       }
     ],
     "howToUse": [
@@ -1296,7 +1296,7 @@
                             <img src="${slot.image}" alt="${slot.title}" class="card-image w-full h-full object-cover transition-all duration-300"/>
                             <div class="banner-container absolute inset-0 flex items-center justify-center">
                               <div class="absolute w-[150%] bg-fuchsia-600 text-white text-center font-bold py-2 -rotate-12 text-sm shadow-lg">
-                                NEED ANOTHER ACCESS CODE
+                                BESOIN D’UN AUTRE CODE D’ACCÈS
                               </div>
                             </div>
                           </div>
@@ -1305,10 +1305,10 @@
                               ${slot.title}
                             </h3>
                             <p id="stats-slot-${index}" class="text-sm text-gray-400 mb-3 font-mono leading-tight">
-                              // Loading data...
+                              // Chargement des données...
                             </p>
                             <button class="w-full mt-auto bg-gray-600 text-gray-400 px-4 py-2 cursor-not-allowed" disabled>
-                              ACTIVATE
+                              ACTIVER
                             </button>
                           </div>
                         </div>
@@ -1352,117 +1352,117 @@
                 }
 
                 const T = {
-                  pageTitle: "AI PREDICTOR",
-                  mainTitle: "AI PREDICTOR",
-                  mainButton: "GET AI SIGNALS",
-                  topWinners: "// MY STUDENTS //",
-                  availableSignals: "// AI SIGNALS //",
-                  logoutButton: "Logout",
-                  activateButton: "ACTIVATE",
-                  backButton: "<-- Back",
-                  getBetButton: "Get Bet Size",
-                  getSignalButton: "Get Signal",
-                  getAnotherButton: "GET ANOTHER SIGNAL",
-                  startNewGame: "Start New Game",
-                  howToUse: "HOW TO USE PREDICTOR",
+                  pageTitle: "PRÉDICTEUR IA",
+                  mainTitle: "PRÉDICTEUR IA",
+                  mainButton: "OBTENIR LES SIGNAUX IA",
+                  topWinners: "// MES ÉLÈVES //",
+                  availableSignals: "// SIGNAUX IA //",
+                  logoutButton: "Déconnexion",
+                  activateButton: "ACTIVER",
+                  backButton: "<-- Retour",
+                  getBetButton: "Obtenir le montant de la mise",
+                  getSignalButton: "Obtenir le signal",
+                  getAnotherButton: "OBTENIR UN AUTRE SIGNAL",
+                  startNewGame: "COMMENCER UNE NOUVELLE PARTIE",
+                  howToUse: "COMMENT UTILISER LE PRÉDICTEUR",
                   howToFindGame: "HOW TO FIND GAME",
-                  modalCodesAvailable: "// 3 access codes available for today",
-                  modalTypeCode: "Type access code",
-                  modalPlaceholder: "Access code",
-                  modalValidateButton: "VALIDATE",
-                  analyzingData: "Analyzing data...",
-                  accessDenied: "ACCESS DENIED. CODE INVALID.",
-                  decryptingSignals: "Decrypting signals...",
-                  accessGranted: "ACCESS GRANTED",
+                  modalCodesAvailable: "// 3 codes d’accès disponibles aujourd’hui",
+                  modalTypeCode: "Entre le code d’accès",
+                  modalPlaceholder: "Code d’accès",
+                  modalValidateButton: "VALIDER",
+                  analyzingData: "Analyse des données...",
+                  accessDenied: "ACCÈS REFUSÉ. CODE INVALIDE.",
+                  decryptingSignals: "Décryptage des signaux...",
+                  accessGranted: "ACCÈS AUTORISÉ",
                   betSuggestion:
-                    "Bet an amount from {minBet} {currency} to {maxBet} {currency}",
-                  signalRevealed: "AI Signal: Revealed 5 safe cells",
-                  signalTargetZone: "AI Signal: Target Zone {zone}",
+                    "Mise entre {minBet} {currency} et {maxBet} {currency}",
+                  signalRevealed: "Signal IA : 5 cases sûres révélées",
+                  signalTargetZone: "Signal IA : zone cible {zone}",
                   signalTargetZoneWithCount:
-                    "AI Signal: Target Zone {zone} ({count} signals left)",
-                  signalSelectRow: "AI Signal: Select row number {finalSignal}",
+                    "Signal IA : zone cible {zone} ({count} signaux restants)",
+                  signalSelectRow: "Signal IA : sélectionne la ligne {finalSignal}",
                   signalSelectRowWithCount:
-                    "AI Signal: Select row number {finalSignal} ({count} signals left)",
-                  signalClickGo: 'AI SIGNAL: CLICK "GO" {signalSteps} TIMES',
-                  chatTitle: "// LIVE CHAT //",
-                  chatPlaceholder: "Your message...",
-                  chatSendButton: "SEND",
-                  chatLimitReached: "Message limit reached",
-                  signalsPerSec: "Signals/sec:",
-                  successRate: "Success rate:",
-                  needAnotherCode: "NEED ANOTHER ACCESS CODE",
-                  gridSize: "Grid Size",
-                  mineCount: "Mine Count",
-                  difficulty: "Difficulty",
-                  loadingData: "// Loading data...",
+                    "Signal IA : sélectionne la ligne {finalSignal} ({count} signaux restants)",
+                  signalClickGo: 'SIGNAL IA : CLIQUE SUR « GO » {signalSteps} FOIS',
+                  chatTitle: "// CHAT EN DIRECT //",
+                  chatPlaceholder: "Ton message...",
+                  chatSendButton: "ENVOYER",
+                  chatLimitReached: "Limite de messages atteinte",
+                  signalsPerSec: "Signaux/sec :",
+                  successRate: "Taux de réussite :",
+                  needAnotherCode: "BESOIN D’UN AUTRE CODE D’ACCÈS",
+                  gridSize: "Taille de la grille",
+                  mineCount: "Nombre de mines",
+                  difficulty: "Difficulté",
+                  loadingData: "// Chargement des données...",
                   videoOf: "Video {current} of {total}",
                   betConsoleMessages: [
-                    "Connecting to data stream...",
-                    "Analyzing market volatility...",
-                    "Calculating risk-to-reward ratio...",
-                    "Running predictive model v3.4...",
-                    "Finalizing bet size...",
-                    "SUCCESS: Bet parameters calculated.",
+                    "Connexion au flux de données...",
+                    "Analyse de la volatilité du marché...",
+                    "Calcul du ratio risque/rendement...",
+                    "Exécution du modèle prédictif v3.4...",
+                    "Finalisation du montant de la mise...",
+                    "SUCCÈS : paramètres de mise calculés.",
                   ],
                   aviatorSignalConsoleMessages: [
-                    "Initiating flight path analysis...",
-                    "Processing real-time exit vectors...",
-                    "Calibrating for atmospheric variance...",
-                    "Cross-referencing historical data...",
-                    "LOCKING SIGNAL...",
-                    "SUCCESS: Multiplier signal acquired.",
+                    "Initialisation de l’analyse de trajectoire...",
+                    "Traitement des vecteurs de sortie en temps réel...",
+                    "Calibrage selon les variations atmosphériques...",
+                    "Comparaison avec les données historiques...",
+                    "VERROUILLAGE DU SIGNAL...",
+                    "SUCCÈS : signal de multiplicateur obtenu.",
                   ],
                   minesSignalConsoleMessages: [
-                    "Booting grid scanner...",
-                    "Mapping probability matrix...",
-                    "Executing quantum entanglement check...",
-                    "Identifying low-risk cell clusters...",
-                    "ISOLATING SAFE PATH...",
-                    "SUCCESS: 5 safe cells identified.",
+                    "Démarrage du scanner de grille...",
+                    "Cartographie de la matrice des probabilités...",
+                    "Vérification de l’intrication quantique...",
+                    "Identification des groupes de cases à faible risque...",
+                    "ISOLATION DU PARCOURS SÛR...",
+                    "SUCCÈS : 5 cases sûres identifiées.",
                   ],
                   penaltySignalConsoleMessages: [
-                    "Accessing goalkeeper's neural patterns...",
-                    "Calculating shot trajectory probabilities...",
-                    "Analyzing wind and field conditions...",
-                    "Identifying weakest defensive point...",
-                    "TARGET ACQUIRED...",
-                    "SUCCESS: Optimal shot zone predicted.",
+                    "Analyse des schémas neuronaux du gardien...",
+                    "Calcul des probabilités de trajectoire du tir...",
+                    "Analyse du vent et des conditions du terrain...",
+                    "Identification du point défensif le plus faible...",
+                    "CIBLE ACQUISE...",
+                    "SUCCÈS : zone de tir optimale prédite.",
                   ],
                   appleSignalConsoleMessages: [
-                    "Initializing fortune algorithm...",
-                    "Scanning probability tree...",
-                    "Syncing with quantum randomizer...",
-                    "Parsing ancient luck patterns...",
-                    "HARVESTING RESULT...",
-                    "SUCCESS: Fortunate outcome determined.",
+                    "Initialisation de l’algorithme de fortune...",
+                    "Analyse de l’arbre des probabilités...",
+                    "Synchronisation avec le générateur quantique...",
+                    "Analyse des schémas de chance...",
+                    "RÉCUPÉRATION DU RÉSULTAT...",
+                    "SUCCÈS : résultat favorable déterminé.",
                   ],
                   chickenSignalConsoleMessages: [
-                    "Analyzing chicken behavior patterns...",
-                    "Calculating optimal path...",
-                    "Avoiding farm obstacles...",
-                    "Predicting fox movements...",
-                    "CROSSING THE ROAD...",
-                    "SUCCESS: Safe path determined.",
+                    "Analyse des comportements du poulet...",
+                    "Calcul du parcours optimal...",
+                    "Évitement des obstacles de la ferme...",
+                    "Prédiction des mouvements du renard...",
+                    "TRAVERSÉE DE LA ROUTE...",
+                    "SUCCÈS : parcours sûr déterminé.",
                   ],
                   slotSignalConsoleMessages: [
-                    "Initializing slot algorithm v2.1...",
-                    "Analyzing reel probabilities...",
-                    "Calculating bonus trigger frequency...",
-                    "Cross-referencing RTP data...",
-                    "LOCKING SPIN COUNT...",
-                    "SUCCESS: Optimal spin count for bonus acquired.",
+                    "Initialisation de l’algorithme de slot v2.1...",
+                    "Analyse des probabilités des rouleaux...",
+                    "Calcul de la fréquence de déclenchement des bonus...",
+                    "Comparaison avec les données RTP...",
+                    "LOCKING TOURNE COUNT...",
+                    "SUCCÈS : nombre optimal de tours pour le bonus obtenu.",
                   ],
                   fakeMessages: [
-                    "who tried penalty? any luck",
-                    "aviator is on fire today caught 5x already!!",
-                    "any promo codes guys??",
-                    "is this even legit lol looks sketchy",
-                    "admin add lucky jet signals please",
-                    "Mines is awesome just dont get greedy",
-                    "anyone selling an account? ill buy",
-                    "cant figure out chicken road any guide",
-                    "this is the best predictor ive ever seen",
-                    "shoutout to the doubters i doubled my bankroll tonight",
+                    "Qui a essayé Penalty ? Des gains ?",
+                    "Aviator est en feu aujourd’hui, déjà 5x !!",
+                    "Quelqu’un a des codes promo ??",
+                    "C’est vraiment fiable ? Ça paraît louche lol",
+                    "Admin, ajoute les signaux Lucky Jet stp",
+                    "Mines est incroyable, faut juste éviter d’être trop gourmand",
+                    "Quelqu’un vend un compte ? Je suis intéressé",
+                    "Je n’arrive pas à comprendre Chicken Road, un guide ?",
+                    "C’est le meilleur prédicteur que j’ai jamais vu",
+                    "Force aux sceptiques, j’ai doublé ma mise ce soir",
                     "why my access code not working",
                     "apple of fortune is OP",
                     "just withdrew 100$ thanks AI",
@@ -1672,7 +1672,7 @@
                   ),
                   chickenConsoleOutput =
                     document.getElementById("chicken-console");
-                let chickenState = { difficulty: "Easy", currentStep: 0 };
+                let chickenState = { difficulty: "Facile", currentStep: 0 };
                 const STOVE_WIDTH = 128;
 
                 function applyVideoConfigs() {
@@ -1759,7 +1759,7 @@
                         "active:scale-95",
                         "activate-btn"
                       );
-                      button.textContent = "ACTIVATE";
+                      button.textContent = "ACTIVER";
                     }
                   });
                 }
@@ -2440,13 +2440,13 @@
                       () => {
                         let e;
                         switch (chickenState.difficulty) {
-                          case "Medium":
+                          case "Moyen":
                             e = 10;
                             break;
-                          case "Hard":
+                          case "Difficile":
                             e = 8;
                             break;
-                          case "Hardcore":
+                          case "Extrême":
                             e = 4;
                             break;
                           default:
@@ -2599,7 +2599,7 @@
                           if (slotNumber)
                             slotNumber.textContent = finalSpinCount;
                           if (slotBetSuggestion)
-                            slotBetSuggestion.textContent = `AI SIGNAL: SPIN ${finalSpinCount} TIMES FOR BONUS`;
+                            slotBetSuggestion.textContent = `AI SIGNAL: TOURNE ${finalSpinCount} FOIS FOR BONUS`;
                           if (slotActionsInitial)
                             slotActionsInitial.classList.add("hidden");
                           if (slotGetAnotherBtn)
@@ -2893,7 +2893,7 @@
                   });
                 // --- PROMO MODAL END ---
 
-                // --- LOTTERY SCRIPT START ---
+                // --- LOTERIE SCRIPT START ---
                 const lotteryBtn = document.getElementById("lotteryBtn");
                 const lotteryModal = document.getElementById("lotteryModal");
                 const closeLotteryModalBtn = document.getElementById(
@@ -3305,7 +3305,7 @@
                     }
                   });
                 }
-                // --- LOTTERY SCRIPT END ---
+                // --- LOTERIE SCRIPT END ---
 
                 const allCustomSelects =
                   document.querySelectorAll("[data-select-id]");
